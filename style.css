@@ -30,3 +30,27 @@ body.letter-open main{visibility:visible}
 @keyframes buttonPulse{0%,100%{box-shadow:0 0 22px #f15fa944,0 8px 25px #09051255}50%{box-shadow:0 0 38px #f15fa988,0 8px 25px #09051255}}
 @media(max-width:520px){#cover h1{font-size:clamp(58px,15vw,82px)}.cover-small{letter-spacing:3px;font-size:9px}#openLetter{margin-top:32px}}
 @media(prefers-reduced-motion:reduce){#cover:before,#cover:after,.cover-orbit,.cover-heart,#cover h1,.cover-note,.cover-small,#openLetter{animation:none!important}}
+
+/* Distinct motion identities for every chapter after the untouched opening page */
+#stage .p2{animation:letterUnfold .95s cubic-bezier(.2,.8,.2,1) both;background:linear-gradient(145deg,#fff0f41b,#f7a8ce0c)}
+#stage .p3{animation:memoryDrift .9s ease-out both;background:linear-gradient(120deg,#ffd5e515,#ffffff08)}
+#stage .p4{animation:kissPop .8s cubic-bezier(.16,1.4,.5,1) both;background:radial-gradient(ellipse at 50% 0%,#ff75b52a,transparent 65%),#ffffff0a}
+#stage .p5{animation:roseBloom 1.2s ease-out both;background:linear-gradient(135deg,#ffb5d51a,#ffffff08)}
+#stage .p6{animation:quietFade 1.25s ease both;background:linear-gradient(160deg,#a98aff20,#ffffff08)}
+#stage .p7{animation:filmReveal .9s steps(8,end) both;background:linear-gradient(145deg,#fff1d515,#ffffff08)}
+#stage .p8{animation:orbitIn 1s ease-out both;background:radial-gradient(circle at 50% 50%,#bd9cff1b,transparent 70%),#ffffff08}
+#stage .p9{animation:futureRise 1s cubic-bezier(.2,.75,.25,1) both;background:linear-gradient(155deg,#d9c2ff1c,#ffffff08)}
+#stage .p10{animation:promiseFold .9s ease-out both;background:linear-gradient(135deg,#ffdaa51b,#ffffff08)}
+#stage .p11{animation:sunriseIn 1.2s ease both;background:linear-gradient(180deg,#ffc68a1c,#ffffff08)}
+#stage .p12{animation:finalHeartbeat 2.8s ease-in-out infinite alternate;background:radial-gradient(ellipse at 50% 0%,#ff9dcc25,transparent 70%),#ffffff0a}
+@keyframes letterUnfold{0%{opacity:0;transform:perspective(900px) rotateX(-18deg) translateY(35px);clip-path:inset(0 0 100% 0)}100%{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes memoryDrift{0%{opacity:0;transform:translateX(55px) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes kissPop{0%{opacity:0;transform:scale(.72)}65%{opacity:1;transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes roseBloom{0%{opacity:0;filter:blur(10px);transform:scale(.9)}100%{opacity:1;filter:blur(0);transform:scale(1)}}
+@keyframes quietFade{0%{opacity:0;transform:translateY(22px);filter:brightness(1.8)}100%{opacity:1;transform:none;filter:none}}
+@keyframes filmReveal{0%{opacity:0;transform:translateY(28px) rotate(-1deg);filter:contrast(1.5)}100%{opacity:1;transform:none;filter:none}}
+@keyframes orbitIn{0%{opacity:0;transform:rotate(-5deg) scale(.86)}100%{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes futureRise{0%{opacity:0;transform:translateY(45px) scale(.96)}100%{opacity:1;transform:none}}
+@keyframes promiseFold{0%{opacity:0;transform:perspective(900px) rotateY(16deg)}100%{opacity:1;transform:none}}
+@keyframes sunriseIn{0%{opacity:0;transform:translateY(30px);filter:sepia(.7)}100%{opacity:1;transform:none;filter:none}}
+@keyframes finalHeartbeat{from{transform:scale(.985);box-shadow:0 0 28px #f45da822}to{transform:scale(1);box-shadow:0 0 90px #f45da866}}

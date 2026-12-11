@@ -1,72 +1,74 @@
-const message = `Babbyyy, Happy New Yearrr my sweetest Lakshitaaa! 💗
+const pages=[
+["A new beginning · 2027","Rishabh ki <em>Lakshita</em>",`My sweetest Lakshitaaa, my babbyyy, my jaanuuu… Happy New Yearrr! 💗
 
-I wish I could explain just how much happiness it gives me to welcome another year knowing that I get to make more memories, share more smiles, and experience so many more beautiful moments with youuu. A new year has begun, and one of my biggest wishes is that it brings you endless happiness, peaceful days, beautiful opportunities, and everything your heart has ever wished forrr.
+If I could wrap every beautiful thing this world has to offer and place it in your hands, I would do it without thinking twice. I hope 2027 brings you soft mornings, happy surprises, kind people, exciting opportunities and a thousand little reasons to smile. I hope the wishes you have kept quietly inside your heart slowly become real. I hope you feel proud of yourself, even on the days when all you manage to do is get through the day.
 
-My jaanuuu, I want you to enter this year knowing how incredibly special you are to me. You are not just someone I love; you are someone whose happiness genuinely matters to me, someone whose smile can make an ordinary day feel magical, and someone I want to keep appreciating in all the little ways. I hope this year gives you a thousand reasons to smile, makes your dreams come closer, and reminds you every day of how wonderful you are.
+A new year means twelve new chapters, but what makes me happiest is knowing there are still so many little moments waiting to happen. New conversations, silly jokes, unexpected laughter, songs that become our favourites, photographs we have not taken and memories we cannot even imagine yet. I want to treasure the ordinary things toooo: asking how your day went, remembering the tiny details you tell me, celebrating your smallest wins and making sure you never feel that your feelings are too much to be heard.
 
-I know that every year comes with its own surprises. Some days might be perfect, some might be difficult, and some might not go exactly as we imagined. But I hope we keep finding reasons to smile together, keep understanding each other, and keep making memories that we can look back at with the biggest smiles. I want us to collect beautiful little moments, silly jokes, random conversations, unexpected laughs, sweet surprises, and memories that become our favourite stories.
+My cutieee, please make this year yours. Chase the things that make your eyes sparkle. Learn, explore, make mistakes, try again and never let one difficult day convince you that you are not capable of wonderful things. You deserve peace that feels real, friendships that feel safe, opportunities that help you grow and love that never asks you to become less of yourself. I hope you look in the mirror and see a girl who is worthy of every beautiful thing she dreams about.
 
-Lakshitaaa, please never forget that you deserve so much love, kindness, patience, respect, and happiness. I hope you always feel proud of yourself, believe in your dreams, and never stop being the beautiful person you are. I want this year to be gentle with you. I want your worries to become lighter, your happiest moments to become more frequent, and your heart to feel peaceful.
+And I have a little wish for us toooo. I hope we keep learning how to understand each other better. I hope we never stop having those random conversations, sharing our thoughts, laughing at the most unserious things and making time for affection. I know no year can be perfect and no two people will understand everything immediately. But I hope we choose patience, honesty and kindness. I want to celebrate your happiness, listen when something is bothering you and keep making efforts that show you how much you matter.
 
-And babbyyy, as this new year begins, I want you to know that aapka Rishuuu is wishing for nothing but the most beautiful things for you. I want to celebrate your achievements, encourage you when things feel difficult, listen to your little stories, laugh with you over the silliest things, and remind you how loved you are.
+Thank you for being such a special part of my world, sweethearttt. Thank you for the memories already made and for all the smiles that came with them. I hope this year is gentle with your heart and generous with your dreams. Happy 2027, my beautiful girl. Aapka Rishuuu is sending you the tightest hug, the softest forehead kiss and all the love this little letter can carry. I LOVEEE YOUUU SOOO MUCHHH, LAKSHITAAA SHARMAAA. 💗`],
+["The little things","My favourite kind of <em>magic</em>",`Betuuu, I think some of the most beautiful parts of loving someone live in the smallest details. A random message that makes a tiring day feel lighter. A silly joke that only makes sense to us. The way a conversation can wander from one topic to another and somehow become the best part of the day. These little things may look ordinary to everyone else, but they can mean the whole world to a heart that notices them.
 
-Thank you for being a part of my story, sweethearttt. Thank you for the memories, the smiles, the little moments, and all those feelings that words sometimes cannot explain. I hope we make this year even more special with new memories, more laughter, more affection, and countless moments worth remembering.
+I want to keep noticing you. Your expressions, your moods, your changing interests, the things that make you excited and the little things you sometimes think nobody remembers. I want to keep discovering new sides of you because you are not a story that should ever feel finished. There will always be another dream to hear about, another memory to make and another reason to admire the person you are becoming.
 
-Happy New Yearrr once again, my babbyyy. May 2027 be beautiful to you in every possible way. Keep smiling, keep shining, keep dreaming, and always remember that you are someone very, very special to your Rishuuu.
+You never have to be cheerful every second to be loved. You can be sleepy, quiet, confused, excited, talkative or completely random. You deserve patience in every version of yourself. I hope we collect a hundred tiny moments this year that make us smile when we remember them later. Those are the moments I want to keep close, my jaanuuu. 💗`],
+["A letter from me","Things my heart wants <em>you to know</em>",`My jaanuuu, if my heart could sit beside you and speak without getting shy, it would tell you that your happiness matters to me. It would tell you that your thoughts deserve to be heard and your feelings deserve to be understood. It would tell you that you do not need perfect words or a perfect mood to deserve care.
 
-I LOVEEE YOUUU SOOO MUCHHH, LAKSHITAAA SHARMAAA! 💗`;
+I am still learning, too. I will not pretend that I will always know the right thing to say or that I will never make a mistake. But I can keep listening, reflecting, apologising when I need to and choosing understanding over ego. I want us to feel safe enough to be honest, even when a conversation is difficult. I would rather understand what is happening in your heart than make assumptions and get it wrong.
 
-const openButton = document.getElementById("openLetter");
-const envelope = document.getElementById("envelope");
-const letterSection = document.getElementById("letterSection");
-const letterText = document.getElementById("letterText");
-let opened = false;
+You have your own universe inside you, Lakshitaaa. Your dreams, opinions, hopes and little plans deserve room to grow. I want you to have victories that are yours and moments that make you proud of yourself. Somewhere behind all these words is your Rishuuu, cheering for you and wishing you the softest, happiest year. 💗`],
+["A thousand reasons","The beautiful person you <em>are</em>",`Lakshitaaa, I hope you know that your beauty is not limited to a photograph or a particular day. It is in your personality, your thoughts, your expressions, your laughter and the little things that make you unmistakably you. I admire the qualities you may not always notice in yourself.
 
-openButton.addEventListener("click", () => {
-  if (opened) return;
-  opened = true;
-  envelope.classList.add("open");
-  openButton.style.display = "none";
-  setTimeout(() => {
-    letterSection.style.display = "block";
-    typeLetter();
-    letterSection.scrollIntoView({behavior:"smooth",block:"start"});
-  }, 900);
-});
+I admire your ability to keep going after a tiring day. I admire the spark you have when you talk about something you care about. I admire your individuality, your ideas and the dreams you are still growing into. Please never measure your worth by one mistake, one comparison or somebody else's opinion. You are allowed to change, learn, take up space and be proud of who you are becoming.
 
-function typeLetter() {
-  let index = 0;
-  function type() {
-    if (index < message.length) {
-      letterText.textContent += message.charAt(index++);
-      if (index % 4 === 0) setTimeout(type, 16);
-      else requestAnimationFrame(type);
-    }
-  }
-  type();
-}
+I will happily remind you that you are pretty, my cutieee, but I also want you to know that you are so much more than how you look. You deserve opportunities, rest, respect, confidence and a life that feels like your own. Keep shining in your own way, sweethearttt. 💗`],
+["For your dreams","May the world open <em>beautiful doors</em>",`My sweethearttt, I hope 2027 gives you courage to chase the things that make you feel alive. I hope your hard work finds its reward, your plans find their path and new opportunities surprise you at the right time. I hope you discover interests that excite you and skills that make you proud.
 
-const stars = document.getElementById("stars");
-for (let i=0;i<65;i++) {
-  const star=document.createElement("span");
-  star.className="star";star.textContent="✦";
-  star.style.left=Math.random()*100+"%";
-  star.style.top=Math.random()*100+"%";
-  star.style.fontSize=(Math.random()*9+4)+"px";
-  star.style.setProperty("--duration",(Math.random()*3+2)+"s");
-  star.style.animationDelay=Math.random()*4+"s";
-  stars.appendChild(star);
-}
+You do not need to have your whole future figured out today. Some plans will change, some journeys will take longer and some unexpected turns may lead you somewhere wonderful. Give yourself permission to explore. Be brave enough to try, patient enough to learn and gentle enough with yourself when something takes time.
 
-function createParticle(containerId,className,choices,minSize,maxSize,minDuration,maxDuration) {
-  const el=document.createElement("span");
-  el.className=className;
-  el.textContent=choices[Math.floor(Math.random()*choices.length)];
-  el.style.left=Math.random()*100+"%";
-  el.style.fontSize=(Math.random()*(maxSize-minSize)+minSize)+"px";
-  el.style.setProperty("--duration",(Math.random()*(maxDuration-minDuration)+minDuration)+"s");
-  document.getElementById(containerId).appendChild(el);
-  setTimeout(()=>el.remove(),(maxDuration+1)*1000);
-}
-setInterval(()=>createParticle("hearts","floating-heart",["💗","♡","💕","♥"],12,29,7,12),500);
-setInterval(()=>createParticle("petals","petal",["🌸","🌷","✿"],12,25,6,11),1100);
+Your goals belong to you, and I want you to keep making them bigger. I want to celebrate your individuality, not ask you to put your dreams aside. When you achieve something you once thought was impossible, please pause and appreciate yourself. I will be cheering for every little milestone and every giant leap, jaanuuu. 💗`],
+["On the difficult days","A love that listens <em>gently</em>",`Babbyyy, I know life is not made only of pretty days. Sometimes things feel confusing, sometimes words come out wrong and sometimes a person simply needs time to understand what they are feeling. I hope this year teaches us to be gentle with each other through all those moments.
+
+I want us to make room for honest conversations. If something hurts, I hope we can say it without fear. If one of us needs a little space, I hope we can respect that. If we make a mistake, I hope we can take responsibility instead of trying to win an argument. Your feelings are not an inconvenience, and neither are mine. Both hearts deserve care.
+
+I want to learn how to support you in the way you actually need. Sometimes that may mean listening quietly, sometimes encouraging you and sometimes giving you room to breathe. I hope we keep choosing patience, respect and kindness. That is the sort of beautiful bond I wish for us. 💗`],
+["Our tiny movie","Memories waiting to <em>happen</em>",`Penguinnn, imagine our year as a little movie made from tiny scenes. A conversation that lasts longer than planned. A laugh that catches us by surprise. A random photograph that becomes a favourite. A celebration after a difficult day. A silly moment that nobody else would understand but we remember perfectly.
+
+I want to collect memories that feel like us. Not only big occasions, but the little details a camera might miss: the exact joke, the random thought, the unexpected compliment and the comfort of being able to share something without making it sound perfect.
+
+Maybe years from now, we will look back and realise that the sweetest parts were hidden inside ordinary afternoons, sleepy goodnights, funny nicknames and small acts of care. Here is to more scenes, more laughter and more memories worth replaying, my cutieee. 💗`],
+["Growing together","Two people, two dreams, <em>one gentle bond</em>",`My cutuu babbyyy, I hope we keep growing as individuals while learning how to care for each other better. I want to know more about the person you are becoming, not hold you still as the person I first met. Your interests can change, your dreams can grow and your ideas about life can evolve. I want to make room for all of that.
+
+I hope we become better at listening without preparing a reply, celebrating each other's wins without comparison and speaking honestly without trying to hurt. I hope we remember that understanding matters more than proving a point. I want you to feel supported, not restricted; appreciated, not taken for granted; and respected, not expected to be perfect.
+
+May 2027 make us wiser, softer and more thoughtful. May we keep encouraging each other to become the happiest versions of ourselves. 💗`],
+["A future daydream","Little tomorrows with <em>you</em>",`Sometimes I daydream about the future in the simplest way. Not only grand celebrations or picture-perfect days, but the everyday life around them. Sharing stories after a long day, deciding what to eat, laughing over a silly mistake, making plans and changing them at the last minute. A home should feel peaceful because it is filled with warmth, respect and the freedom to be ourselves.
+
+I imagine celebrating the milestones that matter to you, supporting each other through new responsibilities and creating little traditions of our own. Maybe there will be places to explore, favourite songs to replay and photographs that remind us how much life can change. I do not know exactly what the future will look like, and I do not need every detail decided today.
+
+What matters is the kind of future we build: one where both people are heard, dreams are encouraged, decisions are shared and affection does not disappear into routine. For now, this is just a little daydream sent with a smile, my Lakshitaaa. 💗`],
+["Little promises","Love lives in the <em>details</em>",`Jaanuuu, I do not want to make dramatic promises that sound beautiful only on a screen. I would rather promise the little things that matter. I will try to listen properly when you tell me something important. I will try not to dismiss your feelings just because I see something differently. I will remember that an apology should come with changed behaviour, not only pretty words.
+
+I want to keep appreciating you after special occasions have passed. I want to ask about your day and genuinely care about the answer. I want to celebrate your achievements, encourage you to rest and remind you that you do not have to carry every worry alone.
+
+I cannot promise I will never make a mistake. I can promise to keep learning, take responsibility for my part and treat your trust as something precious. These are my little promises, sweethearttt. 💗`],
+["My wish for you","A year full of <em>soft happiness</em>",`My beautiful Lakshitaaa, I wish you mornings when you wake up feeling rested, friendships that feel genuine, opportunities that excite you and calm when life gets too loud. I wish you courage when something feels new and confidence when you need to make a difficult choice.
+
+I hope you laugh loudly this year. I hope you find new songs to love, new places to remember and new reasons to feel proud. I hope you celebrate the small wins instead of rushing past them. I hope you are surrounded by people who listen, respect your boundaries and genuinely want to see you doing well.
+
+When you look back at 2027, I hope you find so many moments that make you smile and think, 'That was beautiful.' You deserve happiness that is real, steady and yours. Happy New Yearrr, my jaan. 💗`],
+["For my Lakshita","The next chapter is <em>waiting</em>",`And here we are, my babbyyy, at the last little page of this surprise. If I could place one final thought in your heart, it would be this: keep believing that beautiful things are possible for you. Keep making plans, discovering yourself, laughing at silly things and giving your dreams a chance.
+
+Thank you for the memories already made and for all the little moments still waiting somewhere ahead. I hope we keep meeting each other with open hearts, honest words and a willingness to understand. I hope this year brings kindness, affection, growth and laughter into your life.
+
+No number of pages could fit every feeling into words. So let this final page carry one simple message, written with the biggest smile: Happy New Yearrr, Lakshitaaa Sharmaaa. May your heart stay hopeful, your eyes stay full of dreams and your days bring you reasons to smile. With endless love, aapka Rishuuu. I LOVEEE YOUUU SOOO MUCHHH. 💗`]
+];
+let page=0;const stage=document.querySelector('#stage'),dots=document.querySelector('#dots'),back=document.querySelector('#back'),forward=document.querySelector('#forward');
+pages.forEach((_,i)=>{let d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Page '+(i+1));d.onclick=()=>{page=i;render()};dots.append(d)});
+function render(){let [k,h,body]=pages[page];let c=document.createElement('article');c.className='card p'+(page+1);let a=document.createElement('div');a.className='kicker';a.textContent=k;let title=document.createElement('h1');title.className='heading';title.innerHTML=h;let copy=document.createElement('div');copy.className='copy';body.split(/\n\n/).forEach(line=>{let p=document.createElement('p');p.textContent=line;copy.append(p)});let sign=document.createElement('div');sign.className='sign';sign.textContent=page===11?'Forever sending you loveee,':'With all my love,';let sm=document.createElement('small');sm.textContent='YOUR RISHUUU 💗';sign.append(sm);c.append(a,title,copy,sign);if(page===11){let reply=document.createElement('div');reply.className='reply';let prompt=document.createElement('p');prompt.textContent='And nowww, my jaanuuu… if this made your heart smile, send your Rishuuu a little reply. A long I love you would make his whole yearrr. 💗';let box=document.createElement('textarea');box.placeholder='Write what your heart wants to tell Rishuuu…';box.id='replyText';let btn=document.createElement('button');btn.textContent='Copy my reply 💗';btn.onclick=()=>{let v=box.value.trim();if(v){navigator.clipboard?.writeText(v).then(()=>btn.textContent='Copied with love! 💗').catch(()=>{box.select();document.execCommand('copy');btn.textContent='Copied with love! 💗'})}else{box.focus();box.placeholder='A little message for your Rishuuu goes here… 💗'}};reply.append(prompt,box,btn);c.append(reply)}stage.replaceChildren(c);document.querySelector('#count').textContent=String(page+1).padStart(2,'0')+' / 12';document.querySelector('#fill').style.width=((page+1)/12*100)+'%';back.disabled=page===0;forward.textContent=page===11?'Read again ↻':'Next little page →';[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===page))}
+back.onclick=()=>{if(page){page--;render()}};forward.onclick=()=>{page=page===11?0:page+1;render()};document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')forward.click();if(e.key==='ArrowLeft')back.click()});
+for(let i=0;i<85;i++){let s=document.createElement('span');s.className='star';s.textContent='✦';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.fontSize=(Math.random()*9+4)+'px';s.style.setProperty('--t',(2+Math.random()*4)+'s');document.querySelector('#stars').append(s)}
+function float(){let p=document.createElement('span');p.className='petal';p.textContent=['💗','♡','💕','✧','🌸'][Math.floor(Math.random()*5)];p.style.left=Math.random()*100+'%';p.style.fontSize=(12+Math.random()*18)+'px';p.style.setProperty('--t',(8+Math.random()*6)+'s');p.style.setProperty('--drift',(Math.random()*100-50)+'px');document.querySelector('#petals').append(p);setTimeout(()=>p.remove(),15000)}setInterval(float,600);render();

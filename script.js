@@ -77,7 +77,7 @@ function render(){
  let photos=document.createElement('div');photos.className='memory-photos';
  [0,1,2].forEach((n)=>{let img=document.createElement('img');img.src=photoFiles[(page+n)%photoFiles.length];img.alt='A lovely memory';img.loading='lazy';photos.append(img)});c.append(photos);
  let copy=document.createElement('div');copy.className='copy';
- (body+'\\n\\n'+extraNotes[page]).split(/\\n\\n/).forEach(line=>{let p=document.createElement('p');p.textContent=line;copy.append(p)});
+ (body+'\n\n'+extraNotes[page]).split(/\n\n/).forEach(line=>{let p=document.createElement('p');p.textContent=line;copy.append(p)});
  let sign=document.createElement('div');sign.className='sign';sign.textContent=page===11?'Forever sending you loveee,':'With all my love,';
  let sm=document.createElement('small');sm.textContent='AAPKA RISHUUU 💗';sign.append(sm);c.append(copy,sign);
  if(page===11){let reply=document.createElement('div');reply.className='reply';let prompt=document.createElement('p');prompt.textContent='And nowww, my jaanuuu… if you feel like it, leave a little message for your Rishuuu. 💗';let box=document.createElement('textarea');box.placeholder='Write whatever your heart wants…';box.id='replyText';let btn=document.createElement('button');btn.textContent='Copy my reply 💗';btn.onclick=()=>{let v=box.value.trim();if(v){navigator.clipboard?.writeText(v).then(()=>btn.textContent='Copied with love! 💗').catch(()=>{box.select();document.execCommand('copy');btn.textContent='Copied with love! 💗'})}else box.focus()};reply.append(prompt,box,btn);c.append(reply)}

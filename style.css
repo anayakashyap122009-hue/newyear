@@ -71,3 +71,20 @@ body.letter-open main{visibility:visible}
 @keyframes yearBackdrop{from{opacity:0}to{opacity:1}}
 @media(max-width:520px){.year-art{width:96vw;height:56vw;min-height:190px}.year-tile{width:8.5%;height:17%;border-radius:5px;border-width:1px}.year-eyebrow{font-size:9px;letter-spacing:2.5px}.year-caption{max-width:300px;line-height:1.7}.year-reveal-trigger{font-size:11px;padding:13px 16px}}
 @media(prefers-reduced-motion:reduce){#yearMosaic.show .year-tile{animation:none;opacity:1;transform:translate(-50%,-50%)}}
+
+
+/* Each chapter gets its own falling-particle shower, not one repeated petal effect */
+#petals .petal{bottom:auto;top:-45px;animation:showerFall var(--t) linear forwards;filter:drop-shadow(0 2px 5px #ff9bc966)}
+@keyframes showerFall{0%{transform:translate3d(0,-5vh,0) rotate(0) scale(.65);opacity:0}12%{opacity:.95}100%{transform:translate3d(var(--drift),110vh,0) rotate(var(--spin)) scale(1.15);opacity:0}}
+#petals.theme-1 .petal{filter:drop-shadow(0 0 7px #ff9bc9)}
+#petals.theme-2 .petal{filter:drop-shadow(0 3px 5px #f8d5e8);font-family:serif}
+#petals.theme-3 .petal{filter:drop-shadow(0 0 8px #fff0b8)}
+#petals.theme-4 .petal{filter:drop-shadow(0 0 8px #ff5eae)}
+#petals.theme-5 .petal{filter:drop-shadow(0 0 9px #ff477e)}
+#petals.theme-6 .petal{filter:drop-shadow(0 0 8px #c9baff)}
+#petals.theme-7 .petal{filter:drop-shadow(0 0 8px #ffe0a1)}
+#petals.theme-8 .petal{filter:drop-shadow(0 0 9px #bca1ff)}
+#petals.theme-9 .petal{filter:drop-shadow(0 0 9px #fff1a8)}
+#petals.theme-10 .petal{filter:drop-shadow(0 0 9px #ffb5d7)}
+#petals.theme-11 .petal{filter:drop-shadow(0 0 10px #ffd28b)}
+#petals.theme-12 .petal{filter:drop-shadow(0 0 11px #ff83c5);font-size:22px!important}

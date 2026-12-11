@@ -88,6 +88,15 @@ function render(){
  document.querySelector('#petals').className='theme-'+(page+1);
  let [k,h,body]=pages[page];
  let c=document.createElement('article');c.className='card p'+(page+1);
+ if(page===0){
+  let fireworks=document.createElement('div');fireworks.className='newyear-fireworks';fireworks.setAttribute('aria-hidden','true');
+  [[18,22,0],[78,18,.65],[52,48,1.25],[25,67,1.8],[82,72,2.35]].forEach(([x,y,delay])=>{
+   let burst=document.createElement('span');burst.className='firework-burst';burst.style.left=x+'%';burst.style.top=y+'%';burst.style.setProperty('--burst-delay',delay+'s');
+   for(let j=0;j<16;j++){let spark=document.createElement('i');spark.style.setProperty('--angle',(j*22.5)+'deg');spark.style.setProperty('--distance',(34+Math.random()*34)+'px');spark.style.setProperty('--spark-delay',(Math.random()*.18)+'s');burst.append(spark)}
+   fireworks.append(burst);
+  });
+  c.append(fireworks);
+ }
  let photos=document.createElement('div');photos.className='memory-photos';
  photoFiles.slice(page*4,page===11?50:page*4+4).forEach((file)=>{let img=document.createElement('img');img.src=file;img.alt='A lovely memory';img.loading='lazy';photos.append(img)});c.append(photos);
  let copy=document.createElement('div');copy.className='copy';

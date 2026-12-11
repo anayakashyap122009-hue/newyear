@@ -120,7 +120,10 @@ setInterval(float,420);
 render();
 const cover=document.querySelector('#cover');
 const openLetter=document.querySelector('#openLetter');
+const bgMusic=document.querySelector('#bgMusic');
+bgMusic.volume=0.55;
 openLetter.addEventListener('click',()=>{
+ bgMusic.play().catch(()=>{});
  cover.classList.add('cover-leaving');
  document.body.classList.add('letter-open');
  setTimeout(()=>{cover.hidden=true;document.querySelector('main').focus?.();},850);

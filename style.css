@@ -32,3 +32,18 @@ button:active{transform:scale(.95)}
 @keyframes glowMove{to{transform:translate(50px,60px) scale(1.3)}}@keyframes yearPulse{50%{text-shadow:0 0 35px #ff64c5,0 0 70px #ff64c5}}
 @media(min-width:700px){.page{padding-top:85px}.letter-section{padding:45px 55px}.letter-text{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* Cute animated couple-name centerpiece */
+.couple-name{position:relative;width:min(100%,430px);min-height:170px;margin:20px auto 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate;animation:nameReveal 1.4s cubic-bezier(.2,.8,.2,1) both}
+.name-small{font-size:clamp(17px,4vw,22px);letter-spacing:5px;color:#ffe0f1;text-shadow:0 0 12px #ff8bc9;animation:softGlow 2.8s ease-in-out infinite}
+.name-main{position:relative;z-index:2;font-family:'Great Vibes',cursive;font-size:clamp(68px,17vw,112px);line-height:1.12;color:#ffd0e9;text-shadow:0 0 8px #fff,0 0 20px #ff70bd,0 0 48px #ec3d9f;animation:nameFloat 3s ease-in-out infinite}
+.name-heart{position:absolute;z-index:3;bottom:0;font-size:25px;color:#ff9bd2;text-shadow:0 0 16px #ff55b5;animation:heartbeat 1.35s infinite}
+.orbit{position:absolute;z-index:1;filter:drop-shadow(0 0 9px #ff75c5);animation:orbitBob 3s ease-in-out infinite}
+.orbit-one{top:17px;left:10%;font-size:23px;animation-delay:-.4s}
+.orbit-two{top:5px;right:13%;font-size:19px;animation-delay:-1.2s}
+.orbit-three{bottom:18px;right:8%;font-size:22px;animation-delay:-2s}
+@keyframes nameReveal{from{opacity:0;transform:translateY(28px) scale(.92);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes nameFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+@keyframes softGlow{0%,100%{opacity:.75;text-shadow:0 0 9px #ff8bc9}50%{opacity:1;text-shadow:0 0 22px #ff8bc9,0 0 34px #ff55b5}}
+@keyframes orbitBob{0%,100%{transform:translateY(0) rotate(-12deg) scale(1)}50%{transform:translateY(-13px) rotate(12deg) scale(1.18)}}
+@media(max-width:380px){.couple-name{min-height:150px}.orbit-one{left:4%}.orbit-two{right:6%}}

@@ -54,3 +54,20 @@ body.letter-open main{visibility:visible}
 @keyframes promiseFold{0%{opacity:0;transform:perspective(900px) rotateY(16deg)}100%{opacity:1;transform:none}}
 @keyframes sunriseIn{0%{opacity:0;transform:translateY(30px);filter:sepia(.7)}100%{opacity:1;transform:none;filter:none}}
 @keyframes finalHeartbeat{from{transform:scale(.985);box-shadow:0 0 28px #f45da822}to{transform:scale(1);box-shadow:0 0 90px #f45da866}}
+
+/* 50-photo New Year reveal: every original image flies into the digits 2027 */
+.year-reveal-trigger{display:block;margin:24px auto 5px;padding:15px 24px;background:linear-gradient(110deg,#f06bb3,#8e5bdb);border:1px solid #ffd4eb;box-shadow:0 0 30px #f45da866;color:white;font-size:12px;letter-spacing:.3px;animation:buttonPulse 2s infinite}
+#yearMosaic{position:fixed;inset:0;z-index:100;display:none;place-items:center;align-content:center;overflow:hidden;padding:24px 10px;background:radial-gradient(ellipse at 50% 38%,#73365f 0%,#21102f 56%,#0c0818 100%);text-align:center}
+#yearMosaic.show{display:grid;animation:yearBackdrop .8s ease both}
+.year-close{position:absolute;right:18px;top:16px;width:42px;height:42px;padding:0;border:1px solid #ffd4eb88;background:#ffffff15;font-size:26px;z-index:3}
+.year-eyebrow{font-size:10px;letter-spacing:4px;color:#ffd1e8;margin:5px 0 12px}
+.year-art{position:relative;width:min(94vw,1050px);height:min(54vw,390px);min-height:210px;margin:auto;filter:drop-shadow(0 0 26px #ff83c877)}
+.year-tile{position:absolute;width:8.8%;height:20%;object-fit:cover;border:1px solid #ffe2f1;border-radius:9px;box-shadow:0 5px 20px #080512aa;opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(160deg)}
+#yearMosaic.show .year-tile{animation:flyToYear 1.25s cubic-bezier(.15,.85,.22,1) forwards}
+#yearMosaic h2{font:clamp(40px,8vw,76px) 'Great Vibes',cursive;color:#fff0f8;text-shadow:0 0 24px #ff76b8;margin-top:6px}
+#yearMosaic h2 span{color:#ffc0df}
+.year-caption{font-size:12px;color:#f4c5dd;margin-top:8px;letter-spacing:.4px}
+@keyframes flyToYear{0%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.15) rotate(160deg);filter:blur(5px)}65%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0);filter:none}}
+@keyframes yearBackdrop{from{opacity:0}to{opacity:1}}
+@media(max-width:520px){.year-art{width:96vw;height:56vw;min-height:190px}.year-tile{width:8.5%;height:17%;border-radius:5px;border-width:1px}.year-eyebrow{font-size:9px;letter-spacing:2.5px}.year-caption{max-width:300px;line-height:1.7}.year-reveal-trigger{font-size:11px;padding:13px 16px}}
+@media(prefers-reduced-motion:reduce){#yearMosaic.show .year-tile{animation:none;opacity:1;transform:translate(-50%,-50%)}}

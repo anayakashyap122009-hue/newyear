@@ -75,7 +75,7 @@ function render(){
  let c=document.createElement('article');c.className='card p'+(page+1);
  if(page===0){let title=document.createElement('h1');title.className='heading';title.innerHTML='Rishabh ki <em>Lakshita</em>';c.append(title)}
  let photos=document.createElement('div');photos.className='memory-photos';
- [0,1,2].forEach((n)=>{let img=document.createElement('img');img.src=photoFiles[(page+n)%photoFiles.length];img.alt='A lovely memory';img.loading='lazy';photos.append(img)});c.append(photos);
+ photoFiles.slice(page===11?44:page*4,page===11?50:page*4+4).forEach((file)=>{let img=document.createElement('img');img.src=file;img.alt='A lovely memory';img.loading='lazy';photos.append(img)});c.append(photos);
  let copy=document.createElement('div');copy.className='copy';
  (body+'\n\n'+extraNotes[page]).split(/\n\n/).forEach(line=>{let p=document.createElement('p');p.textContent=line;copy.append(p)});
  let sign=document.createElement('div');sign.className='sign';sign.textContent=page===11?'Forever sending you loveee,':'With all my love,';

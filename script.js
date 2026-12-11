@@ -85,6 +85,7 @@ function showYearMosaic(){
 }
 function stretchEveryWord(text){return text.replace(/\b([A-Za-z]+)([.,!?;:]*)/g,(_,word,punct)=>{const lower=word.toLowerCase();if(word.length===1)return word.toUpperCase()==="I"?"Iii":word;return word+word[word.length-1]+punct;});}
 function render(){
+ document.querySelector('#petals').className='theme-'+(page+1);
  let [k,h,body]=pages[page];
  let c=document.createElement('article');c.className='card p'+(page+1);
  let photos=document.createElement('div');photos.className='memory-photos';
@@ -98,7 +99,24 @@ function render(){
 }
 back.onclick=()=>{if(page){page--;render()}};forward.onclick=()=>{page=page===11?0:page+1;render()};document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')forward.click();if(e.key==='ArrowLeft')back.click()});
 for(let i=0;i<85;i++){let s=document.createElement('span');s.className='star';s.textContent='✦';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.fontSize=(Math.random()*9+4)+'px';s.style.setProperty('--t',(2+Math.random()*4)+'s');document.querySelector('#stars').append(s)}
-function float(){let p=document.createElement('span');p.className='petal';p.textContent=['💗','♡','💕','✧','🌸'][Math.floor(Math.random()*5)];p.style.left=Math.random()*100+'%';p.style.fontSize=(12+Math.random()*18)+'px';p.style.setProperty('--t',(8+Math.random()*6)+'s');p.style.setProperty('--drift',(Math.random()*100-50)+'px');document.querySelector('#petals').append(p);setTimeout(()=>p.remove(),15000)}setInterval(float,600);
+const showerThemes=[
+ ['🌸','🌷','✿','💗'],['💌','♡','✉️','💕'],['📸','✧','✨','♡'],['💋','💗','😘','♡'],
+ ['🌹','🌺','🌷','💗'],['🕊️','🤍','☁️','✧'],['🎞️','⭐','✨','♡'],['🪐','🌙','✦','💜'],
+ ['⭐','🌟','✨','💫'],['🎀','💗','♡','🌸'],['🌅','☀️','✨','🧡'],['💖','💗','💕','♡']
+];
+function float(){
+ const p=document.createElement('span');p.className='petal';
+ const symbols=showerThemes[page]||showerThemes[0];
+ p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ p.style.left=Math.random()*100+'%';
+ p.style.fontSize=(12+Math.random()*18)+'px';
+ p.style.setProperty('--t',(7+Math.random()*6)+'s');
+ p.style.setProperty('--drift',(Math.random()*150-75)+'px');
+ p.style.setProperty('--spin',(Math.random()*720-360)+'deg');
+ document.querySelector('#petals').append(p);
+ setTimeout(()=>p.remove(),14000);
+}
+setInterval(float,420);
 render();
 const cover=document.querySelector('#cover');
 const openLetter=document.querySelector('#openLetter');

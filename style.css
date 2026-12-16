@@ -98,3 +98,13 @@ body.letter-open main{visibility:visible}
 @keyframes fireworkCore{0%,100%{opacity:0;transform:scale(.2)}18%{opacity:1;transform:scale(1.5)}65%{opacity:.7;transform:scale(.5)}}
 .card.p1>.memory-photos,.card.p1>.copy,.card.p1>.sign,.card.p1>.year-reveal-trigger,.card.p1>.reply{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.newyear-fireworks .firework-burst,.newyear-fireworks .firework-burst i{animation:none;opacity:.45}}
+
+
+/* Page 13: a soft, glowing little prayer for 2027 */
+.p13{border-radius:42px 18px 42px 18px;border-color:#d7c2ff99;background:radial-gradient(ellipse at 50% 0%,#b69aff24,transparent 62%),linear-gradient(145deg,#ffffff13,#ffffff07);box-shadow:0 0 0 7px #c9b5ff0d,0 20px 80px #08051166}
+.p13 .copy{color:#f5eaff}
+.p13 .sign{color:#e4ceff}
+#stage .p13{animation:prayerGlow 3.2s ease-in-out infinite alternate}
+@keyframes prayerGlow{from{box-shadow:0 0 24px #b99aff22,0 18px 65px #08051155;transform:translateY(5px)}to{box-shadow:0 0 70px #c6a8ff55,0 18px 65px #08051155;transform:translateY(-3px)}}
+#petals.theme-13 .petal{filter:drop-shadow(0 0 10px #d6baff);color:#eadcff}
+@media(prefers-reduced-motion:reduce){#stage .p13{animation:none}}

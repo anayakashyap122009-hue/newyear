@@ -84,6 +84,38 @@ function showYearMosaic(){
  photoFiles.forEach((file,i)=>{const img=document.createElement('img');img.src=file;img.alt='Memory '+(i+1);img.loading='eager';img.className='year-tile';const pt=chosen[i];img.style.left=pt.x+'%';img.style.top=pt.y+'%';img.style.setProperty('--sx',(Math.random()*150-75)+'vw');img.style.setProperty('--sy',(Math.random()*150-75)+'vh');img.style.animationDelay=(i*24)+'ms';art.append(img);});
  overlay.classList.remove('show');void overlay.offsetWidth;overlay.classList.add('show');
 }
+function showFlowerPortrait(){
+ let overlay=document.querySelector('#flowerPortrait');
+ if(!overlay){
+  overlay=document.createElement('section');overlay.id='flowerPortrait';
+  overlay.innerHTML='<button class="flower-close" aria-label="Close">×</button><p class="flower-eyebrow">A LITTLE GARDEN MADE FOR YOU</p><canvas class="flower-canvas" width="420" height="520" aria-label="Your portrait formed from tiny flowers"></canvas><h2>Every flower reminds me of youuu 🌸</h2><p class="flower-caption">A hundred little blooms, just to make one beautiful you. 💗</p>';
+  document.body.append(overlay);
+  overlay.querySelector('.flower-close').onclick=()=>overlay.classList.remove('show');
+ }
+ const canvas=overlay.querySelector('.flower-canvas'),ctx=canvas.getContext('2d');
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ const photo=new Image();photo.onload=()=>{
+  ctx.fillStyle='#32152f';ctx.fillRect(0,0,420,520);
+  const scale=Math.max(420/photo.width,520/photo.height),w=photo.width*scale,h=photo.height*scale;
+  ctx.drawImage(photo,(420-w)/2,(520-h)/2,w,h);
+  const pixels=ctx.getImageData(0,0,420,520).data;
+  ctx.clearRect(0,0,420,520);
+  const blooms=['✿','❀','🌸','✾','❁','🌷'];
+  for(let y=7;y<515;y+=10){for(let x=7;x<415;x+=10){
+   const p=(y*420+x)*4,r=pixels[p],g=pixels[p+1],b=pixels[p+2];
+   const light=(r+g+b)/3;
+   if(light<24)continue;
+   const hue=(x+y)%3;
+   ctx.font=(light<95?'11':'13')+'px serif';
+   ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.fillStyle=hue===0?'#ffd5e8':hue===1?'#fff0b9':'#f7b9db';
+   ctx.fillText(blooms[(Math.floor(x/10)+Math.floor(y/10))%blooms.length],x,y);
+  }}
+ };
+ photo.onerror=()=>{ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText('Could not load the portrait photo.',20,260)};
+ photo.src=photoFiles[0];
+ overlay.classList.remove('show');void overlay.offsetWidth;overlay.classList.add('show');
+}
 function stretchEveryWord(text){return text.replace(/\b([A-Za-z]+)([.,!?;:]*)/g,(_,word,punct)=>{const lower=word.toLowerCase();if(word.length===1)return word.toUpperCase()==="I"?"Iii":word;return word+word[word.length-1]+punct;});}
 function render(){
  document.querySelector('#petals').className='theme-'+(page+1);
@@ -104,6 +136,7 @@ function render(){
  (body+'\n\n'+extraNotes[page]).split(/\n\n/).forEach(line=>{let p=document.createElement('p');p.textContent=stretchEveryWord(line);copy.append(p)});
  let sign=document.createElement('div');sign.className='sign';sign.textContent=page===11?'Forever sending you loveee,':'With all my love,';
  let sm=document.createElement('small');sm.textContent='AAPKA RISHUUU 💗';sign.append(sm);c.append(copy,sign);
+ if(page===12){let flowerButton=document.createElement('button');flowerButton.className='flower-reveal-trigger';flowerButton.textContent='Make a flower portrait of you 🌸';flowerButton.onclick=showFlowerPortrait;c.append(flowerButton)}
  if(page===11){let yearButton=document.createElement('button');yearButton.className='year-reveal-trigger';yearButton.textContent='Make our memories become 2027 ✨';yearButton.onclick=showYearMosaic;c.append(yearButton);let reply=document.createElement('div');reply.className='reply';let prompt=document.createElement('p');prompt.textContent='And nowww, my jaanuuu… if you feel like it, leave a little message for your Rishuuu. 💗';let box=document.createElement('textarea');box.placeholder='Write whatever your heart wants…';box.id='replyText';let btn=document.createElement('button');btn.textContent='Copy my reply 💗';btn.onclick=()=>{let v=box.value.trim();if(v){navigator.clipboard?.writeText(v).then(()=>btn.textContent='Copied with love! 💗').catch(()=>{box.select();document.execCommand('copy');btn.textContent='Copied with love! 💗'})}else box.focus()};reply.append(prompt,box,btn);c.append(reply)}
  stage.replaceChildren(c);document.querySelector('#count').textContent=String(page+1).padStart(2,'0')+' / 13';document.querySelector('#fill').style.width=((page+1)/13*100)+'%';back.disabled=page===0;forward.textContent=page===12?'Read again ↻':'Next little page →';[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===page))
 }

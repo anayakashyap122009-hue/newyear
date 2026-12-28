@@ -88,40 +88,41 @@ function showFlowerPortrait(){
  let overlay=document.querySelector('#flowerPortrait');
  if(!overlay){
   overlay=document.createElement('section');overlay.id='flowerPortrait';
-  overlay.innerHTML='<button class="flower-close" aria-label="Close">×</button><p class="flower-eyebrow">A LITTLE GARDEN MADE FOR YOU</p><canvas class="flower-canvas" width="420" height="520" aria-label="Your portrait formed from tiny flowers"></canvas><h2>Every flower reminds me of youuu 🌸</h2><p class="flower-caption">A hundred little blooms, just to make one beautiful you. 💗</p>';
+  overlay.innerHTML='<button class="flower-close" aria-label="Close">×</button><p class="flower-eyebrow">A LITTLE GARDEN MADE FOR YOU</p><canvas class="flower-canvas" width="420" height="747" aria-label="Lakshita portrait formed from tiny flowers"></canvas><h2>Every flower reminds me of youuu 🌸</h2><p class="flower-caption">A hundred little blooms, just to make one beautiful you. 💗</p>';
   document.body.append(overlay);
   overlay.querySelector('.flower-close').onclick=()=>{overlay.classList.remove('show');overlay.dataset.animating='no'};
  }
  const canvas=overlay.querySelector('.flower-canvas'),ctx=canvas.getContext('2d');
- ctx.clearRect(0,0,canvas.width,canvas.height);
- overlay.dataset.animating='yes';
+ ctx.clearRect(0,0,420,747);overlay.dataset.animating='yes';
  const photo=new Image();
  photo.onload=()=>{
-  const W=420,H=520,bg=[31,12,29];
-  const scale=Math.max(W/photo.width,H/photo.height),w=photo.width*scale,h=photo.height*scale;
-  const source=document.createElement('canvas');source.width=W;source.height=H;
-  const sc=source.getContext('2d');sc.fillStyle='rgb(31,12,29)';sc.fillRect(0,0,W,H);
-  sc.drawImage(photo,(W-w)/2,(H-h)/2,w,h);
-  const pixels=sc.getImageData(0,0,W,H).data,flowers=[];
-  const blooms=['✿','❀','🌸','✾','❁','✽','🌷'];
-  const colors=['#ffe1ef','#ff9fc9','#fff0bb','#f7c2e1','#d98ab8'];
-  for(let y=6;y<H-4;y+=8){for(let x=6;x<W-4;x+=8){
-   const p=(y*W+x)*4,red=pixels[p],green=pixels[p+1],blue=pixels[p+2];
-   const distance=Math.hypot(red-bg[0],green-bg[1],blue-bg[2]);
-   const brightness=(red+green+blue)/3;
-   if(distance<58||brightness<30)continue;
-   flowers.push({x,y,glyph:blooms[(Math.floor(x/8)+Math.floor(y/8))%blooms.length],color:colors[(red+green+blue+x+y)%colors.length],size:brightness<85?9:12,alpha:.62+Math.min(1,(distance-58)/90)*.38});
+  const W=420,H=747,source=document.createElement('canvas');source.width=W;source.height=H;
+  const sc=source.getContext('2d');sc.drawImage(photo,0,0,W,H);
+  const mask=document.createElement('canvas');mask.width=W;mask.height=H;
+  const mc=mask.getContext('2d');
+  // Hand-traced silhouette of the girl in the first repository photo (source is 450 x 800).
+  const outline=[[141,176],[157,160],[184,151],[211,155],[237,170],[254,191],[266,219],[270,247],[263,274],[255,296],[269,315],[291,332],[321,349],[348,373],[370,409],[390,459],[410,526],[420,603],[420,747],[58,747],[76,690],[86,625],[95,558],[103,492],[114,438],[129,399],[148,374],[172,357],[184,338],[170,320],[155,296],[145,268],[139,238],[137,207]];
+  mc.fillStyle='#fff';mc.beginPath();mc.moveTo(outline[0][0]*W/450,outline[0][1]*H/800);
+  outline.slice(1).forEach(([x,y])=>mc.lineTo(x*W/450,y*H/800));mc.closePath();mc.fill();
+  const pixels=sc.getImageData(0,0,W,H).data,maskPixels=mc.getImageData(0,0,W,H).data,flowers=[];
+  const blooms=['✿','❀','✾','✽','❁','✻'];
+  const colors=['#ffe5f0','#ff9fc9','#fff0bb','#f7c2e1','#d98ab8','#ffffff'];
+  // Dense flower placement only inside the traced person silhouette.
+  for(let y=4;y<H-4;y+=7){for(let x=4;x<W-4;x+=7){
+   const p=(y*W+x)*4;if(maskPixels[p+3]<128)continue;
+   const red=pixels[p],green=pixels[p+1],blue=pixels[p+2],brightness=(red+green+blue)/3;
+   const colorIndex=Math.max(0,Math.min(5,Math.floor((red+green+blue)/150)%6));
+   flowers.push({x,y,glyph:blooms[(Math.floor(x/7)+Math.floor(y/7))%blooms.length],color:colors[colorIndex],size:brightness<75?8:brightness<145?10:12,alpha:.78});
   }}
   for(let i=flowers.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[flowers[i],flowers[j]]=[flowers[j],flowers[i]]}
   let index=0;
   function bloomNext(){
    if(overlay.dataset.animating!=='yes'||!overlay.classList.contains('show'))return;
-   const batch=9;
-   for(let n=0;n<batch&&index<flowers.length;n++,index++){
-    const f=flowers[index];ctx.save();ctx.globalAlpha=f.alpha;ctx.font=f.size+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=f.color;ctx.shadowColor=f.color;ctx.shadowBlur=4;ctx.fillText(f.glyph,f.x,f.y);ctx.restore();
+   // A few blooms per frame makes the portrait visibly assemble flower by flower.
+   for(let n=0;n<4&&index<flowers.length;n++,index++){
+    const f=flowers[index];ctx.save();ctx.globalAlpha=f.alpha;ctx.font=f.size+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=f.color;ctx.shadowColor=f.color;ctx.shadowBlur=3;ctx.fillText(f.glyph,f.x,f.y);ctx.restore();
    }
-   if(index<flowers.length)requestAnimationFrame(bloomNext);
-   else overlay.dataset.animating='no';
+   if(index<flowers.length)requestAnimationFrame(bloomNext);else overlay.dataset.animating='no';
   }
   requestAnimationFrame(bloomNext);
  };

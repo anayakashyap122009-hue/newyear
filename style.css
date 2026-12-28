@@ -108,3 +108,14 @@ body.letter-open main{visibility:visible}
 @keyframes prayerGlow{from{box-shadow:0 0 24px #b99aff22,0 18px 65px #08051155;transform:translateY(5px)}to{box-shadow:0 0 70px #c6a8ff55,0 18px 65px #08051155;transform:translateY(-3px)}}
 #petals.theme-13 .petal{filter:drop-shadow(0 0 10px #d6baff);color:#eadcff}
 @media(prefers-reduced-motion:reduce){#stage .p13{animation:none}}
+
+/* Final-page floral portrait: the first existing photo blooms into a flower mosaic */
+.flower-reveal-trigger{display:block;margin:26px auto 8px;padding:15px 23px;border:1px solid #ffe0ef;background:linear-gradient(110deg,#d85e9d,#9362c9);box-shadow:0 0 28px #ef91c855;color:#fff;font-size:12px;letter-spacing:.3px}
+#flowerPortrait{position:fixed;inset:0;z-index:120;display:none;place-items:center;align-content:center;gap:10px;overflow:auto;padding:54px 14px 24px;background:radial-gradient(ellipse at 50% 35%,#82436e 0%,#2b163a 58%,#10091e 100%);text-align:center}
+#flowerPortrait.show{display:grid;animation:yearBackdrop .8s ease both}
+.flower-close{position:fixed;right:16px;top:14px;width:42px;height:42px;padding:0;border:1px solid #ffe0ef88;background:#ffffff18;font-size:25px;z-index:2}
+.flower-eyebrow{font-size:10px;letter-spacing:3px;color:#ffdaeb}
+.flower-canvas{display:block;width:min(86vw,420px);height:auto;max-height:66svh;object-fit:contain;border:1px solid #ffd5e966;border-radius:22px;box-shadow:0 0 38px #f18abc55;background:#32152f}
+#flowerPortrait h2{font:clamp(28px,7vw,48px) 'Great Vibes',cursive;color:#ffe4f1;text-shadow:0 0 18px #ff8bc5;margin-top:4px}
+.flower-caption{font-size:11px;line-height:1.7;color:#f6cce1;max-width:310px}
+@media(prefers-reduced-motion:reduce){#flowerPortrait.show{animation:none}}

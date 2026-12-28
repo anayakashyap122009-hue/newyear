@@ -90,35 +90,40 @@ function showFlowerPortrait(){
   overlay=document.createElement('section');overlay.id='flowerPortrait';
   overlay.innerHTML='<button class="flower-close" aria-label="Close">×</button><p class="flower-eyebrow">A LITTLE GARDEN MADE FOR YOU</p><canvas class="flower-canvas" width="420" height="520" aria-label="Your portrait formed from tiny flowers"></canvas><h2>Every flower reminds me of youuu 🌸</h2><p class="flower-caption">A hundred little blooms, just to make one beautiful you. 💗</p>';
   document.body.append(overlay);
-  overlay.querySelector('.flower-close').onclick=()=>overlay.classList.remove('show');
+  overlay.querySelector('.flower-close').onclick=()=>{overlay.classList.remove('show');overlay.dataset.animating='no'};
  }
  const canvas=overlay.querySelector('.flower-canvas'),ctx=canvas.getContext('2d');
  ctx.clearRect(0,0,canvas.width,canvas.height);
+ overlay.dataset.animating='yes';
  const photo=new Image();
  photo.onload=()=>{
   const W=420,H=520,bg=[31,12,29];
   const scale=Math.max(W/photo.width,H/photo.height),w=photo.width*scale,h=photo.height*scale;
-  const ox=(W-w)/2,oy=(H-h)/2;
   const source=document.createElement('canvas');source.width=W;source.height=H;
-  const sc=source.getContext('2d');sc.fillStyle='rgb(31,12,29)';sc.fillRect(0,0,W,H);sc.drawImage(photo,ox,oy,w,h);
-  const pixels=sc.getImageData(0,0,W,H).data;
-  ctx.clearRect(0,0,W,H);
+  const sc=source.getContext('2d');sc.fillStyle='rgb(31,12,29)';sc.fillRect(0,0,W,H);
+  sc.drawImage(photo,(W-w)/2,(H-h)/2,w,h);
+  const pixels=sc.getImageData(0,0,W,H).data,flowers=[];
   const blooms=['✿','❀','🌸','✾','❁','✽','🌷'];
+  const colors=['#ffe1ef','#ff9fc9','#fff0bb','#f7c2e1','#d98ab8'];
   for(let y=6;y<H-4;y+=8){for(let x=6;x<W-4;x+=8){
-   const p=(y*W+x)*4,r=pixels[p],g=pixels[p+1],b=pixels[p+2];
-   const distance=Math.hypot(r-bg[0],g-bg[1],b-bg[2]);
-   const brightness=(r+g+b)/3;
-   if(distance<58 || brightness<30)continue;
-   const edge=Math.min(1,(distance-58)/90);
-   const hue=(r+g+b+x+y)%5;
-   const colors=['#ffe1ef','#ff9fc9','#fff0bb','#f7c2e1','#d98ab8'];
-   ctx.globalAlpha=.62+edge*.38;
-   ctx.font=(brightness<85?'9':'12')+'px serif';
-   ctx.textAlign='center';ctx.textBaseline='middle';
-   ctx.fillStyle=colors[hue];
-   ctx.fillText(blooms[(Math.floor(x/8)+Math.floor(y/8))%blooms.length],x,y);
+   const p=(y*W+x)*4,red=pixels[p],green=pixels[p+1],blue=pixels[p+2];
+   const distance=Math.hypot(red-bg[0],green-bg[1],blue-bg[2]);
+   const brightness=(red+green+blue)/3;
+   if(distance<58||brightness<30)continue;
+   flowers.push({x,y,glyph:blooms[(Math.floor(x/8)+Math.floor(y/8))%blooms.length],color:colors[(red+green+blue+x+y)%colors.length],size:brightness<85?9:12,alpha:.62+Math.min(1,(distance-58)/90)*.38});
   }}
-  ctx.globalAlpha=1;
+  for(let i=flowers.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[flowers[i],flowers[j]]=[flowers[j],flowers[i]]}
+  let index=0;
+  function bloomNext(){
+   if(overlay.dataset.animating!=='yes'||!overlay.classList.contains('show'))return;
+   const batch=9;
+   for(let n=0;n<batch&&index<flowers.length;n++,index++){
+    const f=flowers[index];ctx.save();ctx.globalAlpha=f.alpha;ctx.font=f.size+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=f.color;ctx.shadowColor=f.color;ctx.shadowBlur=4;ctx.fillText(f.glyph,f.x,f.y);ctx.restore();
+   }
+   if(index<flowers.length)requestAnimationFrame(bloomNext);
+   else overlay.dataset.animating='no';
+  }
+  requestAnimationFrame(bloomNext);
  };
  photo.onerror=()=>{ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText('Could not load the portrait photo.',20,260)};
  photo.src=photoFiles[0];

@@ -94,23 +94,31 @@ function showFlowerPortrait(){
  }
  const canvas=overlay.querySelector('.flower-canvas'),ctx=canvas.getContext('2d');
  ctx.clearRect(0,0,canvas.width,canvas.height);
- const photo=new Image();photo.onload=()=>{
-  ctx.fillStyle='#32152f';ctx.fillRect(0,0,420,520);
-  const scale=Math.max(420/photo.width,520/photo.height),w=photo.width*scale,h=photo.height*scale;
-  ctx.drawImage(photo,(420-w)/2,(520-h)/2,w,h);
-  const pixels=ctx.getImageData(0,0,420,520).data;
-  ctx.clearRect(0,0,420,520);
-  const blooms=['✿','❀','🌸','✾','❁','🌷'];
-  for(let y=7;y<515;y+=10){for(let x=7;x<415;x+=10){
-   const p=(y*420+x)*4,r=pixels[p],g=pixels[p+1],b=pixels[p+2];
-   const light=(r+g+b)/3;
-   if(light<24)continue;
-   const hue=(x+y)%3;
-   ctx.font=(light<95?'11':'13')+'px serif';
+ const photo=new Image();
+ photo.onload=()=>{
+  const W=420,H=520,bg=[31,12,29];
+  const scale=Math.max(W/photo.width,H/photo.height),w=photo.width*scale,h=photo.height*scale;
+  const ox=(W-w)/2,oy=(H-h)/2;
+  const source=document.createElement('canvas');source.width=W;source.height=H;
+  const sc=source.getContext('2d');sc.fillStyle='rgb(31,12,29)';sc.fillRect(0,0,W,H);sc.drawImage(photo,ox,oy,w,h);
+  const pixels=sc.getImageData(0,0,W,H).data;
+  ctx.clearRect(0,0,W,H);
+  const blooms=['✿','❀','🌸','✾','❁','✽','🌷'];
+  for(let y=6;y<H-4;y+=8){for(let x=6;x<W-4;x+=8){
+   const p=(y*W+x)*4,r=pixels[p],g=pixels[p+1],b=pixels[p+2];
+   const distance=Math.hypot(r-bg[0],g-bg[1],b-bg[2]);
+   const brightness=(r+g+b)/3;
+   if(distance<58 || brightness<30)continue;
+   const edge=Math.min(1,(distance-58)/90);
+   const hue=(r+g+b+x+y)%5;
+   const colors=['#ffe1ef','#ff9fc9','#fff0bb','#f7c2e1','#d98ab8'];
+   ctx.globalAlpha=.62+edge*.38;
+   ctx.font=(brightness<85?'9':'12')+'px serif';
    ctx.textAlign='center';ctx.textBaseline='middle';
-   ctx.fillStyle=hue===0?'#ffd5e8':hue===1?'#fff0b9':'#f7b9db';
-   ctx.fillText(blooms[(Math.floor(x/10)+Math.floor(y/10))%blooms.length],x,y);
+   ctx.fillStyle=colors[hue];
+   ctx.fillText(blooms[(Math.floor(x/8)+Math.floor(y/8))%blooms.length],x,y);
   }}
+  ctx.globalAlpha=1;
  };
  photo.onerror=()=>{ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText('Could not load the portrait photo.',20,260)};
  photo.src=photoFiles[0];

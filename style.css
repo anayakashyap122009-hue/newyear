@@ -410,3 +410,45 @@ body:has(.full-adventure-page) nav{bottom:max(8px,env(safe-area-inset-bottom))!i
  .three-finale strong{font-size:clamp(29px,9vw,48px)}
 }
 @media(prefers-reduced-motion:reduce){.three-finale{transition:none}}
+
+
+/* Storybook polish for the 3D New Year universe */
+.three-adventure:before{
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+ background:linear-gradient(180deg,#17132b66 0%,transparent 24%,transparent 68%,#17132b88 100%),
+ radial-gradient(ellipse at center,transparent 48%,#120d2780 100%);
+}
+.three-adventure .three-stage canvas{filter:saturate(1.12) contrast(1.025)}
+.three-adventure .adventure-heading{
+ z-index:4;left:50%;width:min(92%,760px);transform:translateX(-50%);
+ padding:13px 22px 15px;border:1px solid #ffe2f266;border-radius:28px;
+ background:linear-gradient(135deg,#24183255,#34213f44);
+ box-shadow:0 10px 35px #120b2866,inset 0 1px #fff5;
+ backdrop-filter:blur(9px);
+}
+.three-adventure .adventure-heading small{color:#ffe2f0;text-shadow:0 2px 12px #24142e}
+.three-adventure .game-scene-title{margin:7px 0 4px;color:#fff4fb;text-shadow:0 3px 20px #20152f,0 0 28px #ff9fceaa}
+.three-adventure .game-scene-caption{color:#ffe6f2;font-size:clamp(11px,1.7vw,15px);letter-spacing:.04em}
+.three-adventure .adventure-bottom{
+ z-index:4;left:50%;width:min(92%,620px);transform:translateX(-50%);
+ display:flex;justify-content:space-between;gap:12px;padding:11px 17px;
+ border:1px solid #ffe0ef44;border-radius:30px;background:#21162e66;
+ backdrop-filter:blur(9px);color:#ffebf5;
+}
+.three-adventure .adventure-clock{color:#ffe0a8;letter-spacing:2px}
+.three-finale{z-index:8;background:
+ radial-gradient(circle at 50% 42%,#b45f91a8 0%,#513765e8 34%,#17152bf5 78%),
+ linear-gradient(145deg,#37234d,#17152b)}
+.three-finale:before,.three-finale:after{content:"✦  ♡  ✦";position:absolute;color:#ffd7ea66;font-size:clamp(22px,4vw,42px);letter-spacing:22px;animation:finaleSparkle 4s ease-in-out infinite alternate}
+.three-finale:before{top:14%;left:50%;transform:translateX(-50%)}
+.three-finale:after{bottom:13%;left:50%;transform:translateX(-50%);animation-delay:-2s}
+.three-finale strong{letter-spacing:.035em;text-shadow:0 0 12px #ffb4dc,0 0 42px #f27ab6aa,0 8px 28px #080817}
+.three-finale em{font-family:'Great Vibes',cursive;font-size:clamp(30px,6vw,56px);text-shadow:0 0 24px #ff85c4}
+.three-finale span{padding:10px 18px;border:1px solid #ffd7e966;border-radius:30px;background:#ffffff0d}
+@keyframes finaleSparkle{from{opacity:.35;filter:blur(1px);letter-spacing:18px}to{opacity:1;filter:blur(0);letter-spacing:26px}}
+@media(max-width:600px){
+ .three-adventure .adventure-heading{top:6%;padding:10px 12px 12px;border-radius:20px}
+ .three-adventure .adventure-bottom{bottom:76px;padding:9px 12px;font-size:9px}
+ .three-finale:before{top:18%}.three-finale:after{bottom:17%}
+}
+@media(prefers-reduced-motion:reduce){.three-finale:before,.three-finale:after{animation:none}}

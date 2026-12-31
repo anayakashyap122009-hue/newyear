@@ -332,3 +332,51 @@ body:has(.full-adventure-page) nav button{background:#17152d99;backdrop-filter:b
 @keyframes skyCelebrate{to{filter:hue-rotate(35deg) brightness(1.2)}}
 @keyframes fireworkFloat{to{transform:translateY(-18px) scale(1.08);filter:drop-shadow(0 0 18px #ff9fd4)}}
 @media(max-width:600px){.adventure-world .game-avatar{width:clamp(66px,20vw,105px);height:clamp(145px,31vh,235px)}.adventure-world .avatar-one{left:19%}.adventure-world .avatar-two{right:19%}.adventure-memory{top:38%;right:4%}.adventure-heading{top:7%}.adventure-heading .game-scene-title{font-size:clamp(24px,7vw,40px)}.adventure-world .game-world[data-scene="2"] .avatar-one{animation:worldRunA .42s ease-in-out infinite}.adventure-world .game-world[data-scene="2"] .avatar-two{animation:worldRunB .42s ease-in-out infinite}}
+
+
+/* Richer 3D game-world finish: fully illustrated characters, no personal photos */
+.adventure-world{perspective:1100px;transform-style:preserve-3d}
+.adventure-sky,.adventure-mountains,.adventure-hills,.adventure-ground,.adventure-path{transform-style:preserve-3d}
+.adventure-mountains{filter:drop-shadow(0 18px 12px #171b3d55);transform:translateZ(-100px) scale(1.12)}
+.adventure-hills{box-shadow:inset 0 15px 30px #d4ffc044,0 -18px 35px #243f5544;transform:translateZ(-35px)}
+.adventure-ground{box-shadow:inset 0 16px 24px #b5efb533}
+.adventure-path{background:repeating-linear-gradient(175deg,#f4c8a8 0 28px,#eab69e 29px 32px);box-shadow:0 -8px 28px #ffe3c766,inset 0 10px 18px #fff1d455;transform:perspective(300px) rotateX(28deg) translateZ(12px)}
+.adventure-world .game-world{perspective:900px;transform-style:preserve-3d}
+.adventure-world .game-avatar{transform-style:preserve-3d;filter:drop-shadow(12px 20px 10px #10162d66)}
+.adventure-world .avatar-head{height:25%;border:0;border-radius:24% 24% 18% 18%;background:linear-gradient(110deg,#ffe0c9 0%,#f2c2a8 42%,#bd806e 100%);box-shadow:inset 8px 0 10px #fff8e866,inset -9px -3px 12px #754b5144,0 8px 14px #15172d66;transform:translateZ(17px);overflow:visible}
+.adventure-world .avatar-hair{position:absolute;z-index:3;left:-5%;right:-5%;top:-9%;height:39%;border-radius:45% 45% 20% 18%;background:linear-gradient(120deg,#2a1b31,#65405a 55%,#1b142b);box-shadow:inset 0 5px 7px #fff3}
+.adventure-world .avatar-one .avatar-hair:after{content:"";position:absolute;right:-8%;top:25%;width:28%;height:125%;border-radius:50%;background:linear-gradient(90deg,#342039,#1d172b);transform:rotate(-12deg)}
+.adventure-world .avatar-two .avatar-hair{background:linear-gradient(120deg,#211b2e,#50405d 55%,#171323);height:29%}
+.adventure-world .avatar-face{position:absolute;z-index:4;left:0;right:0;top:29%;height:65%}
+.adventure-world .eye{position:absolute;top:34%;width:8%;height:10%;border-radius:50%;background:#302338;box-shadow:0 1px 0 #fff8}
+.adventure-world .eye-left{left:29%}.adventure-world .eye-right{right:29%}
+.adventure-world .smile{position:absolute;left:42%;top:57%;width:17%;height:9%;border-bottom:2px solid #9c4f61;border-radius:0 0 50% 50%}
+.adventure-world .avatar-torso{top:27%;height:35%;border-radius:10px 10px 13px 13px;background:linear-gradient(100deg,#ffb9d7 0%,#ee77b6 34%,#a74491 78%,#65336f 100%);box-shadow:inset 9px 0 12px #fff5,inset -12px 0 13px #291a4544,0 10px 14px #17152e66;transform:translateZ(12px);overflow:hidden}
+.adventure-world .avatar-torso:before{content:"";position:absolute;top:0;left:8%;width:18%;height:100%;background:#fff2;transform:skewX(-13deg)}
+.adventure-world .avatar-two .avatar-torso{background:linear-gradient(100deg,#b9e1ff 0%,#719be2 38%,#4d5eaf 78%,#303d80 100%)}
+.adventure-world .avatar-name{position:absolute;left:0;right:0;top:43%;text-align:center;font:800 clamp(6px,.9vw,10px)/1 'DM Sans';letter-spacing:1px;color:#fff;text-shadow:0 2px 4px #251a4a99}
+.adventure-world .avatar-arm{top:30%;height:34%;border-radius:13px;background:linear-gradient(90deg,#ffe0c9,#d49b83 78%,#986d68);box-shadow:inset 5px 0 6px #fff6,0 7px 10px #11162e55;transform-style:preserve-3d}
+.adventure-world .avatar-two .avatar-arm{background:linear-gradient(90deg,#f4c8ae,#d69e88 75%,#956b66)}
+.adventure-world .avatar-leg{height:36%;border-radius:7px 7px 9px 9px;background:linear-gradient(90deg,#42466e,#292e55 65%,#191f40);box-shadow:inset 6px 0 7px #fff2,0 8px 12px #11162e66;transform-style:preserve-3d}
+.adventure-world .avatar-leg:after{content:"";position:absolute;left:-8%;right:-8%;bottom:-2%;height:20%;border-radius:5px 10px 8px 7px;background:linear-gradient(90deg,#fff0f6,#d8c3d8 70%,#8c789d);box-shadow:0 5px 8px #14152b66}
+.adventure-world .avatar-shadow{position:absolute;z-index:-1;left:-15%;right:-15%;bottom:-4%;height:13%;border-radius:50%;background:#111b36a8;filter:blur(8px);transform:rotateX(70deg) translateZ(-20px)}
+.adventure-world .avatar-one{left:24%;transform-origin:50% 90%}
+.adventure-world .avatar-two{right:24%;transform-origin:50% 90%}
+.adventure-world .adventure-memory{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #fff4f8;border-radius:12px;background:linear-gradient(145deg,#fce4f2,#d4b9e8 50%,#8b7cbd);color:#7b3972;text-shadow:0 1px #fff;font:800 clamp(16px,3vw,30px) 'Playfair Display';box-shadow:8px 12px 0 #372d5a55,0 18px 35px #17132e66;transform:rotateY(-12deg) rotateZ(6deg)}
+.adventure-memory:before{content:"";position:absolute;inset:7px;border:1px solid #9c6a9d66;border-radius:7px}
+.adventure-memory small{font:700 8px 'DM Sans';letter-spacing:2px;margin-top:7px}
+.adventure-tree,.adventure-scenery{filter:drop-shadow(8px 12px 5px #13233a66);transform:translateZ(25px)}
+.adventure-world .game-world[data-scene="0"] .avatar-one{animation:worldWalkInA 2.8s ease-in-out both}
+.adventure-world .game-world[data-scene="0"] .avatar-two{animation:worldWalkInB 2.8s ease-in-out both}
+@keyframes happyDance{0%,100%{transform:translateY(0) rotateY(-9deg) rotateZ(-4deg)}25%{transform:translateY(-19px) rotateY(9deg) rotateZ(5deg)}50%{transform:translateY(0) rotateY(14deg) rotateZ(-4deg)}75%{transform:translateY(-14px) rotateY(-12deg) rotateZ(5deg)}}
+@keyframes giveHug{0%,100%{transform:translateX(0) rotateY(-10deg)}50%{transform:translateX(48%) rotateY(12deg) scale(1.04)}}
+@keyframes getHug{0%,100%{transform:translateX(0) rotateY(10deg)}50%{transform:translateX(-48%) rotateY(-12deg) scale(1.04)}}
+@keyframes hugArms{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-75deg) translateY(-5px)}}
+@keyframes littleWave{0%,100%{transform:translateY(0) rotateY(-8deg)}50%{transform:translateY(-7px) rotateY(8deg)}}
+@keyframes waveArm{from{transform:rotate(-8deg)}to{transform:rotate(-115deg)}}
+@keyframes newYearJump{0%,100%{transform:translateY(0) rotateY(-8deg) scale(1)}45%{transform:translateY(-48px) rotateY(12deg) scale(1.04)}60%{transform:translateY(-44px) rotateY(-12deg) scale(1.04)}}
+@keyframes worldWalkA{0%,100%{transform:translate(0,0) rotateY(-10deg)}50%{transform:translate(65%,-8px) rotateY(10deg)}}
+@keyframes worldWalkB{0%,100%{transform:translate(0,0) rotateY(10deg)}50%{transform:translate(-65%,-8px) rotateY(-10deg)}}
+@keyframes worldRunA{0%,100%{transform:translate(0,0) rotateY(-16deg) rotateZ(-5deg)}50%{transform:translate(95%,-22px) rotateY(16deg) rotateZ(5deg)}}
+@keyframes worldRunB{0%,100%{transform:translate(0,0) rotateY(16deg) rotateZ(5deg)}50%{transform:translate(-95%,-22px) rotateY(-16deg) rotateZ(-5deg)}}
+@media(max-width:600px){.adventure-world .game-avatar{width:clamp(66px,20vw,105px);height:clamp(145px,31vh,235px)}.adventure-world .avatar-one{left:18%}.adventure-world .avatar-two{right:18%}.adventure-world .avatar-name{font-size:6px}.adventure-memory{top:37%;right:3%}}

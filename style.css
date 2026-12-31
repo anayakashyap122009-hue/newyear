@@ -452,3 +452,116 @@ body:has(.full-adventure-page) nav{bottom:max(8px,env(safe-area-inset-bottom))!i
  .three-finale:before{top:18%}.three-finale:after{bottom:17%}
 }
 @media(prefers-reduced-motion:reduce){.three-finale:before,.three-finale:after{animation:none}}
+
+
+/* DREAMIEST CHAPTER-WIDE PASS — all letter pages, photos and navigation */
+body{
+ background:
+  radial-gradient(ellipse at 12% 18%,#ff86c51c 0%,transparent 35%),
+  radial-gradient(ellipse at 88% 76%,#9d82ff20 0%,transparent 38%),
+  radial-gradient(ellipse at 52% 110%,#ffb5d51b 0%,transparent 40%),
+  linear-gradient(145deg,#130b24 0%,#28142f 46%,#17112e 100%);
+ background-attachment:fixed;
+}
+body:before{
+ content:"";position:fixed;inset:-30%;z-index:0;pointer-events:none;
+ background:conic-gradient(from 20deg at 50% 50%,transparent 0 18%,#ff8fc20b 25%,transparent 34% 58%,#a98aff0d 67%,transparent 76%);
+ filter:blur(45px);animation:auroraDream 32s linear infinite;
+}
+main{isolation:isolate}
+header{position:relative;padding:7px 0 3px;text-shadow:0 0 18px #ff9fceaa}
+header:after{content:"✧ ･ﾟ: *✧ ･ﾟ:*";display:block;margin-top:8px;font-size:10px;letter-spacing:5px;color:#f8c9e2aa}
+.progress{position:relative;padding:8px 13px;border:1px solid #ffd8eb20;border-radius:30px;background:#ffffff08;box-shadow:0 8px 30px #08051222;backdrop-filter:blur(12px)}
+#stage{perspective:1400px}
+#stage .card:not(.full-adventure-page){
+ isolation:isolate;border:1px solid #ffd4e94d;
+ background:
+  radial-gradient(ellipse at 12% 0%,#ffd8ed12,transparent 42%),
+  radial-gradient(ellipse at 100% 100%,#bda5ff12,transparent 45%),
+  linear-gradient(145deg,#fff2f51a,#ffffff08 55%,#e7c8ff0b);
+ box-shadow:0 28px 100px #08051180,0 0 0 1px #ffffff08,inset 0 1px #ffffff35,inset 0 -30px 70px #d18ab00a;
+ backdrop-filter:blur(22px) saturate(1.18);
+}
+#stage .card:not(.full-adventure-page):before{
+ content:"✧";position:absolute;z-index:-1;left:22px;top:15px;
+ color:#ffe0f2a8;font-size:19px;text-shadow:0 0 15px #ff9ed2;
+ animation:cornerTwinkle 3.5s ease-in-out infinite alternate;
+}
+#stage .card:not(.full-adventure-page):after{
+ content:"♡";right:22px;top:12px;font-size:76px;color:#ffd5ea16;
+ text-shadow:0 0 35px #ff8fc222;transform:rotate(12deg);
+}
+#stage .card:not(.full-adventure-page) .copy{
+ position:relative;color:#fff0f6;text-shadow:0 1px 12px #170c2833;
+}
+#stage .card:not(.full-adventure-page) .copy p{
+ text-wrap:pretty;letter-spacing:.005em;
+}
+#stage .card:not(.full-adventure-page) .sign{
+ color:#ffd0e7;text-shadow:0 0 20px #ff8fc288;
+}
+#stage .memory-photos img{
+ position:relative;border:1px solid #fff1fa;
+ outline:1px solid #ffd6e933;outline-offset:3px;
+ box-shadow:0 15px 35px #09051288,0 0 22px #ff9bc322;
+ filter:saturate(1.08) contrast(1.02);
+ transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s,box-shadow .55s;
+}
+#stage .memory-photos img:nth-child(odd){transform:rotate(-1.5deg) translateY(2px)}
+#stage .memory-photos img:nth-child(even){transform:rotate(1.5deg) translateY(8px)}
+#stage .memory-photos img:hover{
+ z-index:3;transform:translateY(-10px) rotate(0) scale(1.055);
+ filter:saturate(1.2) brightness(1.08);
+ box-shadow:0 22px 45px #080512aa,0 0 28px #ff9bc366;
+}
+#stage .card.p1 .heading{
+ color:#ffe4f1;text-shadow:0 0 14px #ff9acb,0 0 42px #f45cae88,0 5px 15px #1a0d28;
+}
+#stage .card.p2{border-color:#ffd5e977;box-shadow:0 25px 90px #08051288,0 0 45px #f78eb322,inset 0 1px #fff5}
+#stage .card.p3{border-left:2px solid #ffb4d9;border-image:linear-gradient(180deg,#ffe2f1,#e7a5d4,#a58be9) 1}
+#stage .card.p4{box-shadow:0 25px 90px #08051288,0 0 55px #ff78b522,inset 0 1px #fff5}
+#stage .card.p5{background:radial-gradient(ellipse at 50% 0%,#ffc0d51c,transparent 55%),linear-gradient(145deg,#ffffff18,#ffffff08)}
+#stage .card.p6,#stage .card.p9{border-color:#d4c0ff88;box-shadow:0 25px 90px #08051288,0 0 50px #9f83ff22,inset 0 1px #fff5}
+#stage .card.p7{border-color:#ffe4bd77;background:linear-gradient(145deg,#ffe6c61a,#ffffff08);box-shadow:0 25px 90px #08051288,0 0 40px #ffd89b1c}
+#stage .card.p8{background:radial-gradient(circle at 50% 0%,#fff0c72a,transparent 50%),linear-gradient(145deg,#ffffff16,#ffffff08)}
+#stage .card.p10{border-color:#ffdaa577;box-shadow:0 25px 90px #08051288,0 0 45px #ffc47722,inset 0 1px #fff5}
+#stage .card.p11{background:radial-gradient(ellipse at 50% 0%,#ffcc9e25,transparent 58%),linear-gradient(145deg,#ffffff16,#ffffff08)}
+#stage .card.p12{
+ border-color:#ffd5e9cc;
+ background:radial-gradient(ellipse at 50% 0%,#ffaddb2c,transparent 60%),linear-gradient(145deg,#fff2f51d,#ffffff09);
+ box-shadow:0 25px 100px #08051299,0 0 75px #f45da855,inset 0 1px #fff8;
+}
+nav{padding:9px 12px;border:1px solid #ffd6e925;border-radius:40px;background:#ffffff08;backdrop-filter:blur(14px);box-shadow:0 10px 35px #08051233}
+nav button{border-color:#ffd1e955;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:inset 0 1px #ffffff20,0 5px 18px #08051233}
+nav #forward{border-color:#ffd7edaa;background:linear-gradient(110deg,#e66ab2,#a66bd0 55%,#7664c8);box-shadow:0 5px 24px #d94b9666,inset 0 1px #ffffff66}
+#dots .dot{transition:all .35s ease}
+#dots .dot.active{box-shadow:0 0 14px #ff9bce,0 0 28px #ff9bce66}
+footer{color:#e8bfd8;text-shadow:0 0 14px #ff9fce55}
+#petals .petal{z-index:1;filter:drop-shadow(0 0 7px #ff9fc988);opacity:.85}
+#stars .star{filter:drop-shadow(0 0 5px #fff1d9)}
+#cover{
+ background:
+  radial-gradient(ellipse at 50% 45%,#9a4e81 0%,#4a244e 36%,#21132f 72%,#100b20 100%);
+}
+#cover:before{box-shadow:0 0 55px #ff9dcc12,inset 0 0 45px #ffd5e90a}
+#cover:after{box-shadow:0 0 65px #b9a2ff12}
+.cover-heart{filter:drop-shadow(0 0 20px #ff8ac8)}
+#openLetter{position:relative;overflow:hidden}
+#openLetter:after{
+ content:"";position:absolute;top:-80%;left:-35%;width:24%;height:260%;
+ transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff77,transparent);
+ animation:buttonShimmer 3.4s ease-in-out infinite;
+}
+@keyframes auroraDream{to{transform:rotate(360deg) scale(1.08)}}
+@keyframes cornerTwinkle{from{opacity:.35;transform:rotate(0) scale(.8)}to{opacity:1;transform:rotate(24deg) scale(1.2)}}
+@keyframes buttonShimmer{0%,55%{left:-35%}100%{left:130%}}
+@media(max-width:600px){
+ #stage .card:not(.full-adventure-page){border-radius:28px;padding:25px 20px;box-shadow:0 18px 65px #08051288,0 0 32px #f78eb322,inset 0 1px #ffffff35}
+ #stage .memory-photos img{outline-offset:2px}
+ nav{padding:7px 8px;gap:5px}
+ nav button{padding:10px 11px}
+ header:after{letter-spacing:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ body:before,#stage .card:before,#openLetter:after{animation:none!important}
+}

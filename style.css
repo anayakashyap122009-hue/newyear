@@ -137,3 +137,44 @@ body.letter-open main{visibility:visible}
 @keyframes laptopHover{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}@keyframes screenPhoto{from{opacity:.25;filter:blur(4px)}to{opacity:1;filter:none}}
 @media(max-width:520px){.midnight-room{min-height:340px;height:88vw;max-height:440px}.room-window{width:39%;height:38%;right:5%;top:8%}.laptop{width:74%;bottom:12%}.room-lamp{left:7%;top:34%}.room-message{font-size:19px}.room-clock{left:6%;top:12%;font-size:18px}.room-mug{right:5%;bottom:17%}}
 @media(prefers-reduced-motion:reduce){.laptop,.window-star{animation:none}}
+
+/* Full 26-second midnight animation — cinematic room + changing Roblox-inspired laptop worlds */
+.midnight-room.cinematic-room{isolation:isolate;background:linear-gradient(180deg,#090e29 0%,#172047 42%,#342448 72%,#5a3450 100%);box-shadow:inset 0 0 90px #08091f, inset 0 -55px 90px #ff9dcb20}
+.cinematic-room:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 24%,#a8b9ff30,transparent 28%),radial-gradient(ellipse at 12% 75%,#ffb56b28,transparent 27%);pointer-events:none}
+.room-wall-glow{position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 15%,#a35d9a14 16% 17%,transparent 18% 100%);opacity:.7}
+.room-shelf{position:absolute;left:0;top:7%;width:19%;height:35%;border-right:5px solid #49305b;border-bottom:5px solid #63416b;background:linear-gradient(90deg,#20152f,#392144);box-shadow:8px 8px 25px #07061499;color:#ffc5e4;padding:10px;font-size:20px}
+.room-shelf span{display:block;font-size:22px}.room-shelf i{display:block;margin:14px 0;color:#ffe3a7}.room-shelf b{font-size:10px;letter-spacing:2px}
+.room-plant{position:absolute;bottom:19%;font-size:clamp(28px,5vw,48px);filter:drop-shadow(0 7px 9px #05030b99);z-index:2}.plant-left{left:2%}.plant-right{right:3%;bottom:18%}
+.cinematic-room .room-window{right:7%;top:7%;width:37%;height:45%;background:linear-gradient(155deg,#090e28,#263c6d 70%,#6e5b9b);border-color:#49385e}
+.cinematic-room .room-desk{height:34%;background:linear-gradient(180deg,#bb7890,#56304e 12%,#20162e 100%);border-top-color:#e8a6b788}
+.cinematic-room .laptop{width:min(64%,450px);bottom:10%;animation:laptopHover 5s ease-in-out infinite}
+.cinematic-room .laptop-screen{padding:6px 6px 17px;border-color:#c5b5d5;background:#080b1b;box-shadow:0 0 28px #82a7ff55,0 0 60px #a66cff22}
+.game-world{position:relative;height:calc(100% - 22px);overflow:hidden;border-radius:3px;background:linear-gradient(180deg,#17245b,#6852a0 55%,#ef9bb9);transition:filter .4s}
+.game-sky{position:absolute;inset:0;background:radial-gradient(circle at 78% 18%,#fff5d9 0 2%,transparent 3%),linear-gradient(180deg,#131b4b,#554d99 58%,#f39ab8)}
+.game-moon{position:absolute;right:13%;top:8%;font-size:20px;color:#fff3cf;text-shadow:0 0 15px #fff}
+.game-platform{position:absolute;bottom:0;left:0;right:0;height:27%;background:linear-gradient(#5d4b8b,#26294d);clip-path:polygon(0 30%,100% 0,100% 100%,0 100%)}
+.game-avatar{position:absolute;bottom:17%;width:20%;height:47%;border-radius:10px 10px 4px 4px;background:linear-gradient(90deg,#ffb3d1,#8f5cb4);box-shadow:0 6px 12px #08071999;display:flex;justify-content:center;align-items:flex-start;padding-top:3px;animation:avatarBounce 1.8s ease-in-out infinite}
+.game-avatar:before{content:"";position:absolute;top:-27%;width:62%;aspect-ratio:1;border-radius:7px;background:#f3c9b2;border:2px solid #ffe0d1}
+.avatar-one{left:23%}.avatar-two{right:22%;background:linear-gradient(90deg,#a4c9ff,#5a70bb);animation-delay:-.8s}
+.avatar-photo{position:relative;z-index:1;width:80%;height:48%;margin-top:-23%;object-fit:cover;border-radius:50%;border:2px solid #fff;box-shadow:0 0 9px #ffb4dd}
+.game-photo-wall{position:absolute;right:4%;top:15%;width:22%;height:30%;padding:3px;background:#ffe6f1;transform:rotate(5deg);box-shadow:0 4px 9px #08071999}
+.world-photo{width:100%;height:100%;object-fit:cover}
+.game-scene-title{position:absolute;top:8%;left:5%;right:5%;text-align:center;color:#fff;font:900 clamp(7px,1.2vw,13px) 'DM Sans';letter-spacing:1px;text-shadow:0 2px 6px #111}
+.game-scene-caption{position:absolute;bottom:5%;left:4%;right:4%;text-align:center;color:#fff1fa;font-size:clamp(6px,1vw,10px);text-shadow:0 1px 5px #000}
+.game-stars{position:absolute;left:4%;top:40%;color:#fff6d7;font-size:12px;animation:twinkle 1.8s infinite}
+.scene-change{animation:worldTransition .65s ease both}
+.midnight-ending{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle,#29245b 0%,#100d28 75%);opacity:0;pointer-events:none;transition:opacity 1.2s}
+.midnight-ending span{position:absolute;font:900 clamp(90px,24vw,190px) 'DM Sans';color:#fff;text-shadow:0 0 35px #a9c5ff;opacity:0}
+.midnight-ending span:nth-child(1){animation:countDown 1s 0s both}.midnight-ending span:nth-child(2){animation:countDown 1s 1s both}.midnight-ending span:nth-child(3){animation:countDown 1s 2s both}
+.midnight-ending strong{font:900 clamp(20px,5vw,40px) 'DM Sans';letter-spacing:2px;text-align:center;color:#fff2fa;text-shadow:0 0 24px #ff78c4}
+.midnight-ending em{font:clamp(18px,4vw,30px) 'Great Vibes';color:#ffc4e1}
+.new-year-moment .midnight-ending{opacity:1;animation:endingReveal 1.4s 2.5s both}
+.new-year-moment .room-message{animation:messageGlow 1.5s infinite alternate}
+.ending-complete .midnight-ending{opacity:1}
+@keyframes avatarBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes worldTransition{0%{opacity:.2;filter:blur(5px) hue-rotate(40deg);transform:scale(1.06)}100%{opacity:1;filter:none;transform:scale(1)}}
+@keyframes countDown{0%{opacity:0;transform:scale(1.8)}30%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.7)}}
+@keyframes endingReveal{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes messageGlow{to{text-shadow:0 0 26px #ff8bc5,0 0 55px #8b8dff}
+}
+@media(max-width:520px){.cinematic-room .laptop{width:75%;bottom:10%}.room-shelf{width:17%;height:31%;padding:5px}.room-plant{font-size:30px}.game-avatar{width:22%}.game-photo-wall{width:24%}.midnight-ending{gap:8px}}

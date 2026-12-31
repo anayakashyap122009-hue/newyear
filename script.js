@@ -149,52 +149,147 @@ function render(){
   });
   c.append(fireworks);
  }
+
  if(page===13){
   c.classList.add('full-adventure-page');
-  const world=document.createElement('div');world.className='adventure-world';
+  const world=document.createElement('div');world.className='adventure-world three-adventure';
   world.innerHTML=`
-   <div class="adventure-sky"><div class="adventure-sun"></div><i class="world-star star-a">✦</i><i class="world-star star-b">✧</i><i class="world-star star-c">✦</i><div class="world-cloud cloud-a"></div><div class="world-cloud cloud-b"></div></div>
-   <div class="adventure-mountains"></div><div class="adventure-hills"></div>
-   <div class="adventure-tree tree-a">🌳</div><div class="adventure-tree tree-b">🌸</div><div class="adventure-tree tree-c">🌲</div>
-   <div class="adventure-path"></div><div class="adventure-ground"></div>
-   <div class="adventure-scenery scenery-a">🏡</div><div class="adventure-scenery scenery-b">🌷</div><div class="adventure-scenery scenery-c">🪷</div>
-   <div class="game-world" data-scene="0">
-    <div class="game-cloud cloud-one"></div><div class="game-cloud cloud-two"></div>
-    <div class="game-avatar avatar-one"><div class="avatar-head"><span class="avatar-hair"></span><span class="avatar-face"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="smile"></i></span></div><i class="avatar-arm arm-left"></i><i class="avatar-arm arm-right"></i><b class="avatar-torso"><span class="avatar-name">LAKSHITA</span></b><i class="avatar-leg leg-left"></i><i class="avatar-leg leg-right"></i><span class="avatar-shadow"></span></div>
-    <div class="game-avatar avatar-two"><div class="avatar-head"><span class="avatar-hair"></span><span class="avatar-face"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="smile"></i></span></div><i class="avatar-arm arm-left"></i><i class="avatar-arm arm-right"></i><b class="avatar-torso"><span class="avatar-name">RISHABH</span></b><i class="avatar-leg leg-left"></i><i class="avatar-leg leg-right"></i><span class="avatar-shadow"></span></div>
-    <div class="game-heart">💗</div><div class="adventure-sparkles">✦　✧　✦　✧　✦</div>
-   </div>
-   <div class="adventure-heading"><small>R + L · OUR LITTLE UNIVERSE</small><h2 class="game-scene-title">OUR LITTLE WORLD 💗</h2><p class="game-scene-caption">two little avatars, one favourite story</p></div>
-   <div class="adventure-memory"><span>R ♡ L</span><small>OUR STORY</small></div>
+   <div class="three-stage"><div class="three-loading">Building your little universe… 💗</div></div>
+   <div class="adventure-heading"><small>R + L · OUR LITTLE UNIVERSE</small><h2 class="game-scene-title">OUR LITTLE WORLD 💗</h2><p class="game-scene-caption">two little hearts, one beautiful adventure</p></div>
    <div class="adventure-bottom"><span class="adventure-clock">11:59 PM</span><span>made with love by Rishuuu 💗</span></div>
-   <div class="midnight-ending"><span>3</span><span>2</span><span>1</span><strong>HAPPY NEW YEAR 2027</strong><em>Rishabh loves Lakshita 💗</em></div>`;
+   <div class="three-finale"><small>ONE LITTLE UNIVERSE</small><strong>HAPPY NEW YEAR 2027</strong><em>Rishabh loves Lakshita 💗</em><span>OUR STORY CONTINUES…</span></div>`;
   c.append(world);
-  const game=world.querySelector('.game-world');
-  const scenes=[
-   ['OUR LITTLE WORLD 💗','two little avatars, one favourite story'],
-   ['LET’S MEET, BABYYY','walking closer in our own little world'],
-   ['RACE YOUUU!','running side by side, laughing all the way'],
-   ['OUR LITTLE ADVENTURE','chasing stars and exploring together'],
-   ['JUST US TWO','dancing like nobody is watching'],
-   ['MY FAVOURITE HUG','every adventure leads me back to you'],
-   ['ONE MORE WISH','may 2027 bring you endless happiness'],
-   ['HAPPY NEW YEAR 2027','Rishabh loves Lakshita']
-  ];
-  function setShot(n){
-   game.dataset.scene=String(n);
-   world.querySelector('.game-scene-title').textContent=scenes[n][0];
-   world.querySelector('.game-scene-caption').textContent=scenes[n][1];
-   game.classList.remove('scene-change');void game.offsetWidth;game.classList.add('scene-change');
-  }
-  setShot(0);
-  let elapsed=0;const tick=setInterval(()=>{
-   if(page!==13){clearInterval(tick);return}
-   elapsed++;
-   if(elapsed%3===0&&elapsed<24)setShot(Math.min(7,Math.floor(elapsed/3)));
-   if(elapsed>=21){world.querySelector('.adventure-clock').textContent='12:00 AM';world.classList.add('new-year-moment')}
-   if(elapsed>=26){clearInterval(tick);world.classList.add('ending-complete')}
-  },1000);
   if(roomSlideTimer)clearInterval(roomSlideTimer);
+  (async()=>{
+   const host=world.querySelector('.three-stage');
+   try{
+    const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+    if(page!==13||!host.isConnected)return;
+    const scene=new THREE.Scene();
+    scene.background=new THREE.Color(0x302653);
+    scene.fog=new THREE.Fog(0x8b709e,24,85);
+    const camera=new THREE.PerspectiveCamera(42,1,.1,160);
+    camera.position.set(0,7.5,23);
+    const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));
+    renderer.shadowMap.enabled=true;
+    renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.2;
+    host.replaceChildren(renderer.domElement);
+    renderer.domElement.setAttribute('aria-label','Animated 3D world of Lakshita and Rishabh');
+    const hemi=new THREE.HemisphereLight(0xdde5ff,0x405044,2.0);scene.add(hemi);
+    const key=new THREE.DirectionalLight(0xffd9c1,3.4);key.position.set(-7,13,9);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+    const rim=new THREE.PointLight(0xff8ecb,35,30);rim.position.set(7,6,-3);scene.add(rim);
+    const fill=new THREE.PointLight(0x92baff,22,28);fill.position.set(-8,4,3);scene.add(fill);
+    const mat=(color,roughness=.72,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+    const grass=mat(0x397b68),pathMat=mat(0xe6b99f),pink=mat(0xff8fc3),cream=mat(0xffe4d2),dark=mat(0x302039),blue=mat(0x7198dd),navy=mat(0x30375f),white=mat(0xfff3f4),gold=mat(0xffd889,.38,.2);
+    const sphere=new THREE.SphereGeometry(1,24,18);
+    function ball(parent,material,pos,scale){const m=new THREE.Mesh(sphere,material);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+    function box(parent,material,pos,scale,r=.12){const m=new THREE.Mesh(new THREE.BoxGeometry(...scale),material);m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+    function limb(parent,material,a,b,r1,r2){const v1=new THREE.Vector3(...a),v2=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(v2,v1);const m=new THREE.Mesh(new THREE.CapsuleGeometry(r1,Math.max(.05,d.length()-r1*2),5,12),material);m.position.copy(v1).add(v2).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;parent.add(m);return m}
+    const floor=new THREE.Mesh(new THREE.PlaneGeometry(120,120),grass);floor.rotation.x=-Math.PI/2;floor.position.y=-.08;floor.receiveShadow=true;scene.add(floor);
+    const path=new THREE.Mesh(new THREE.PlaneGeometry(7,65),pathMat);path.rotation.x=-Math.PI/2;path.position.set(0,.015,-8);path.receiveShadow=true;scene.add(path);
+    // Rolling hills and distant mountains create real depth behind the characters.
+    for(let i=0;i<9;i++){const hill=ball(scene,mat(i%2?0x527c83:0x6c8296),[(i-4)*8,-1.2,-24-(i%3)*3],[6,3+(i%3),3.5]);hill.castShadow=false}
+    const sun=ball(scene,mat(0xffc7d5,.4),[9,11,-27],[3.3,3.3,3.3]);sun.material.emissive=new THREE.Color(0xff8caf);sun.material.emissiveIntensity=.5;
+    // A winding trail of warm lanterns.
+    for(let i=0;i<18;i++){const z=10-i*2.1;const x=(i%2?1:-1)*(4.1+Math.sin(i*.8)*.5);const post=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,1.2,8),gold);post.position.set(x,.55,z);scene.add(post);const glow=ball(scene,mat(0xffdba0,.25),[x,1.25,z],[.22,.22,.22]);glow.material.emissive=new THREE.Color(0xffb85c);glow.material.emissiveIntensity=1.8}
+    function tree(x,z,flower=false){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.3,2.2,8),mat(0x725044));trunk.position.y=1.1;trunk.castShadow=true;g.add(trunk);for(let j=0;j<4;j++){const crown=ball(g,mat(flower?(j%2?0xf58fbd:0xd88fd2):(j%2?0x438f72:0x347c67)),[(j-1.5)*.43,2.35+(j%2)*.35,0],[.8,.85,.8]);crown.castShadow=true}if(flower){for(let j=0;j<5;j++){const petal=ball(g,mat(0xffc7df),[Math.cos(j*1.256)*.32,3.1,Math.sin(j*1.256)*.32],[.22,.12,.22]);petal.castShadow=false}}}
+    tree(-8,-5);tree(8,-7,true);tree(-10,5,true);tree(10,4);tree(-5,-18);tree(6,-20,true);
+    function flowerPatch(x,z){for(let i=0;i<7;i++){const f=new THREE.Group();f.position.set(x+(Math.random()-.5)*2,0,z+(Math.random()-.5)*2);scene.add(f);limb(f,mat(0x5b9b65),[0,0,0],[0,.45,0],.035,.035);ball(f,mat([0xff9bc6,0xffd1e4,0xc9a8ff][i%3]),[0,.52,0],[.14,.14,.14])}}
+    for(let i=0;i<12;i++){flowerPatch((i%2?1:-1)*(4+Math.random()*5),-12+Math.random()*20)}
+    // Star field and floating fireflies.
+    const starGeo=new THREE.BufferGeometry(),starPos=[];for(let i=0;i<380;i++)starPos.push((Math.random()-.5)*85,Math.random()*30+2,-45+Math.random()*35);
+    starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));
+    const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xfff0d8,size:.14,transparent:true,opacity:.9}));scene.add(stars);
+    const fireflies=[];for(let i=0;i<65;i++){const f=ball(scene,mat(i%3?0xffe3a8:0xffa9d4,.3),[(Math.random()-.5)*24,1+Math.random()*8,-18+Math.random()*28],[.055,.055,.055]);f.material.emissive=f.material.color;f.material.emissiveIntensity=1.7;fireflies.push({mesh:f,phase:Math.random()*6.28})}
+    function makeAvatar(isLakshita){
+      const root=new THREE.Group();scene.add(root);
+      const skin=mat(isLakshita?0xf1c3a8:0xd9a98e),hair=mat(isLakshita?0x302039:0x211d2b),shirt=isLakshita?pink:blue,pants=isLakshita?mat(0x57466f):navy,shoe=isLakshita?mat(0xf7e8f2):mat(0xe7edff);
+      const torso=box(root,shirt,[0,1.42,0],[.82,1.02,.42],.18);
+      const neck=ball(root,skin,[0,2.02,0],[.19,.2,.19]);
+      const head=new THREE.Group();head.position.set(0,2.48,0);root.add(head);
+      ball(head,skin,[0,0,0],[.48,.55,.43]);
+      // hair cap + side locks, with a fringe framing the face.
+      ball(head,hair,[0,.29,-.025],[.51,.31,.46]);
+      if(isLakshita){ball(head,hair,[-.39,-.12,-.02],[.15,.48,.2]);ball(head,hair,[.39,-.12,-.02],[.15,.48,.2]);ball(head,hair,[-.12,.2,.36],[.28,.13,.1]);ball(head,hair,[.18,.23,.34],[.25,.12,.1]);}
+      else{ball(head,hair,[0,.28,.28],[.35,.16,.16]);}
+      const eyeMat=mat(0x30233a,.3),eyeWhite=mat(0xffffff,.3);
+      for(const ex of [-.18,.18]){ball(head,eyeWhite,[ex,.03,.393],[.065,.085,.035]);ball(head,eyeMat,[ex,.025,.426],[.027,.047,.018]);}
+      const smile=new THREE.Mesh(new THREE.TorusGeometry(.095,.018,8,18,Math.PI),mat(0xa65367));smile.position.set(0,-.17,.414);smile.rotation.z=Math.PI;head.add(smile);
+      const armPivots=[],legPivots=[];
+      for(const side of [-1,1]){
+        const arm=new THREE.Group();arm.position.set(side*.49,1.78,0);root.add(arm);limb(arm,skin,[0,0,0],[side*.03,-.68,0],.13,.13);ball(arm,skin,[side*.03,-.72,0],[.14,.15,.13]);armPivots.push({obj:arm,side});
+        const leg=new THREE.Group();leg.position.set(side*.22,.92,0);root.add(leg);limb(leg,pants,[0,0,0],[0,-.67,0],.17,.17);ball(leg,shoe,[0,-.72,.1],[.2,.12,.32]);legPivots.push({obj:leg,side});
+      }
+      const shadow=new THREE.Mesh(new THREE.CircleGeometry(.8,24),new THREE.MeshBasicMaterial({color:0x172039,transparent:true,opacity:.26}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.025;root.add(shadow);
+      root.userData={head,armPivots,legPivots,torso,isLakshita};return root;
+    }
+    const lakshita=makeAvatar(true),rishabh=makeAvatar(false);
+    lakshita.position.set(-3.8,0,3);rishabh.position.set(3.8,0,1.6);
+    // Tiny decorative heart floats between them.
+    const heart=new THREE.Group();scene.add(heart);
+    const heartMat=mat(0xff75b7,.3);heartMat.emissive=new THREE.Color(0x9f245c);heartMat.emissiveIntensity=.6;
+    ball(heart,heartMat,[-.18,0,0],[.24,.24,.18]);ball(heart,heartMat,[.18,0,0],[.24,.24,.18]);
+    const hpoint=new THREE.Mesh(new THREE.ConeGeometry(.32,.48,4),heartMat);hpoint.rotation.z=Math.PI;hpoint.position.set(0,-.22,0);heart.add(hpoint);heart.position.set(0,4.4,0);
+    const title=world.querySelector('.game-scene-title'),caption=world.querySelector('.game-scene-caption');
+    const shots=[
+     ['OUR LITTLE WORLD 💗','a magical place made for one little adventure'],
+     ['LET’S MEET, LAKSHITAAA','two little avatars walking closer'],
+     ['RACEEE YOUUU!','running through our own little universe'],
+     ['CHASE THE STARS','exploring every little corner together'],
+     ['JUST US TWO','dancing under a sky full of wishes'],
+     ['MY FAVOURITE HUG','the whole world pauses for this moment'],
+     ['A LITTLE WISH FOR YOU','may your dreams bloom beautifully in 2027'],
+     ['HAPPY NEW YEAR 2027','Rishabh loves Lakshita 💗']
+    ];
+    let then=performance.now(),lastShot=-1,raf=0;
+    function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}
+    const ro=new ResizeObserver(resize);ro.observe(host);resize();
+    function animate(now){
+      if(page!==13||!host.isConnected){cancelAnimationFrame(raf);ro.disconnect();renderer.dispose();return}
+      const t=(now-then)/1000,shot=Math.min(7,Math.floor(t/3.4));
+      if(shot!==lastShot){lastShot=shot;title.textContent=shots[shot][0];caption.textContent=shots[shot][1];world.classList.toggle('celebration',shot===7)}
+      const walk=Math.min(1,t/3.4);
+      const run=t>=6.8&&t<10.2, dance=t>=13.6&&t<17, hug=t>=17&&t<20.4, finale=t>=23.8;
+      const approach=Math.min(1,Math.max(0,(t-3.4)/3.4));
+      const lx=-3.8+approach*1.65,rx=3.8-approach*1.65;
+      lakshita.position.x=lx+(run?Math.sin(t*8)*.24:0);rishabh.position.x=rx-(run?Math.sin(t*8)*.24:0);
+      lakshita.position.z=3+(run?Math.sin(t*8)*.2:0);rishabh.position.z=1.6-(run?Math.sin(t*8)*.2:0);
+      [lakshita,rishabh].forEach((a,i)=>{
+       const phase=t* (run?13:dance?7:4)+(i?Math.PI:0),u=a.userData;
+       u.head.rotation.y=Math.sin(t*1.2+i)*.12;
+       u.head.rotation.z=dance?Math.sin(phase)*.08:0;
+       u.armPivots.forEach(({obj,side},n)=>{obj.rotation.z=hug?(side*(n===0?-.95:.95)):(dance?Math.sin(phase+n)*.9:run?Math.sin(phase+n)*.8:Math.sin(phase)*.13);obj.rotation.x=hug?-.35:0});
+       u.legPivots.forEach(({obj,side},n)=>{obj.rotation.x=run?Math.sin(phase+n*Math.PI)*.8:dance?Math.sin(phase+n*Math.PI)*.35:Math.sin(phase+n*Math.PI)*.08});
+       a.position.y=run?Math.abs(Math.sin(phase))*.18:dance?Math.abs(Math.sin(phase*1.1))*.3:Math.abs(Math.sin(t*3+i))*.025;
+       a.rotation.y=i?-.18:.18;
+      });
+      if(t>=10.2&&t<13.6){lakshita.position.x=-2.1+Math.sin(t*1.5)*.5;rishabh.position.x=2.1+Math.sin(t*1.5+1)*.5}
+      if(hug){lakshita.position.x=-.68;rishabh.position.x=.68;lakshita.rotation.y=.45;rishabh.rotation.y=-.45}
+      else{lakshita.rotation.y=.18;rishabh.rotation.y=-.18}
+      heart.visible=t>=17;heart.position.y=4.1+Math.sin(t*2.4)*.25;heart.scale.setScalar(hug?1.25:1);
+      stars.rotation.y=t*.003;
+      fireflies.forEach(({mesh,phase})=>{mesh.position.y+=Math.sin(t*1.7+phase)*.0018;mesh.position.x+=Math.cos(t+phase)*.001});
+      sun.position.x=9-Math.min(1,t/25)*3;
+      const targetX=hug?0:Math.sin(t*.22)*.6;
+      camera.position.x+=(targetX-camera.position.x)*.012;
+      camera.position.y+=(7.5+(dance?-.4:0)-camera.position.y)*.012;
+      camera.position.z+=(t>17?20.5:23-camera.position.z)*.012;
+      camera.lookAt(0,2.3,-3);
+      if(t>=21){world.querySelector('.adventure-clock').textContent='12:00 AM'}
+      if(finale){world.classList.add('finale-on');if(t>29){then=now-24000;}}
+      renderer.render(scene,camera);
+      raf=requestAnimationFrame(animate);
+    }
+    raf=requestAnimationFrame(animate);
+   }catch(err){
+    host.innerHTML='<div class="three-fallback"><strong>OUR LITTLE UNIVERSE 💗</strong><p>This browser could not start the 3D scene. Please try Chrome or Edge with hardware acceleration enabled.</p></div>';
+   }
+  })();
+ }
  }
  let photos=document.createElement('div');photos.className='memory-photos';
  (page>=12?[]:photoFiles.slice(page*4,page===11?50:page*4+4)).forEach((file)=>{let img=document.createElement('img');img.src=file;img.alt='A lovely memory';img.loading='lazy';photos.append(img)});c.append(photos);

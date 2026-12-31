@@ -191,6 +191,24 @@ function render(){
     function limb(parent,material,a,b,r1,r2){const v1=new THREE.Vector3(...a),v2=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(v2,v1);const m=new THREE.Mesh(new THREE.CapsuleGeometry(r1,Math.max(.05,d.length()-r1*2),5,12),material);m.position.copy(v1).add(v2).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;parent.add(m);return m}
     const floor=new THREE.Mesh(new THREE.PlaneGeometry(120,120),grass);floor.rotation.x=-Math.PI/2;floor.position.y=-.08;floor.receiveShadow=true;scene.add(floor);
     const path=new THREE.Mesh(new THREE.PlaneGeometry(7,65),pathMat);path.rotation.x=-Math.PI/2;path.position.set(0,.015,-8);path.receiveShadow=true;scene.add(path);
+    // A glowing flower arch frames the little meeting point like a storybook entrance.
+    const arch=new THREE.Group();arch.position.set(0,0,-9);scene.add(arch);
+    const archStone=mat(0xf2c8d9,.5),archGold=mat(0xffd58b,.35,.25);
+    for(const x of [-3,3]){
+      const pillar=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,3.1,12),archStone);pillar.position.set(x,1.55,0);pillar.castShadow=true;arch.add(pillar);
+      ball(arch,archGold,[x,3.12,0],[.34,.14,.34]);
+    }
+    const archCurve=new THREE.Mesh(new THREE.TorusGeometry(3,.14,12,64,Math.PI),archGold);archCurve.position.set(0,3.08,0);arch.add(archCurve);
+    for(let i=0;i<=22;i++){
+      const a=Math.PI*i/22,x=Math.cos(a)*3,y=3.08+Math.sin(a)*3;
+      const bloom=ball(arch,mat(i%3===0?0xffe2a8:i%2?0xff9fc9:0xd9b5ff),[x,y,.04],[.13,.16,.13]);
+      bloom.material.emissive=bloom.material.color;bloom.material.emissiveIntensity=.22;
+    }
+    // A few stepping-stone glints make the path feel like it leads somewhere special.
+    for(let i=0;i<15;i++){
+      const stone=new THREE.Mesh(new THREE.CylinderGeometry(.48,.55,.08,8),mat(i%2?0xf3d4cf:0xe8c4d4));
+      stone.position.set(Math.sin(i*.8)*1.7,.07,12-i*2.25);stone.rotation.y=i*.3;stone.receiveShadow=true;scene.add(stone);
+    }
     // Rolling hills and distant mountains create real depth behind the characters.
     for(let i=0;i<9;i++){const hill=ball(scene,mat(i%2?0x527c83:0x6c8296),[(i-4)*8,-1.2,-24-(i%3)*3],[6,3+(i%3),3.5]);hill.castShadow=false}
     const sun=ball(scene,mat(0xffc7d5,.4),[9,11,-27],[3.3,3.3,3.3]);sun.material.emissive=new THREE.Color(0xff8caf);sun.material.emissiveIntensity=.5;
@@ -200,6 +218,24 @@ function render(){
     tree(-8,-5);tree(8,-7,true);tree(-10,5,true);tree(10,4);tree(-5,-18);tree(6,-20,true);
     function flowerPatch(x,z){for(let i=0;i<7;i++){const f=new THREE.Group();f.position.set(x+(Math.random()-.5)*2,0,z+(Math.random()-.5)*2);scene.add(f);limb(f,mat(0x5b9b65),[0,0,0],[0,.45,0],.035,.035);ball(f,mat([0xff9bc6,0xffd1e4,0xc9a8ff][i%3]),[0,.52,0],[.14,.14,.14])}}
     for(let i=0;i<12;i++){flowerPatch((i%2?1:-1)*(4+Math.random()*5),-12+Math.random()*20)}
+    // Dense, colourful flower borders on both sides of the path.
+    for(let i=0;i<42;i++){
+      const side=i%2?1:-1,z=11-(i/2)*1.35,x=side*(4.2+Math.random()*3.2);
+      flowerPatch(x,z);
+    }
+    // Soft floating clouds add a little parallax and make the sky feel larger.
+    const cloudGroups=[];
+    for(let i=0;i<7;i++){
+      const cloud=new THREE.Group();cloud.position.set((i-3)*11,8+(i%3)*1.4,-28-(i%2)*8);scene.add(cloud);
+      for(let j=0;j<5;j++)ball(cloud,mat(0xffeaf2,.95),[(j-2)*.62,Math.sin(j*1.7)*.18,0],[.9,.38,.48]);
+      cloudGroups.push({mesh:cloud,baseX:cloud.position.x,phase:i*1.7});
+    }
+    // Tiny glowing petals drift through the foreground throughout the scene.
+    const driftingPetals=[];
+    for(let i=0;i<34;i++){
+      const p=ball(scene,mat(i%3?0xffb9d8:0xffe5b4,.42),[(Math.random()-.5)*18,1+Math.random()*8,-12+Math.random()*20],[.07,.025,.12]);
+      driftingPetals.push({mesh:p,baseX:p.position.x,baseY:p.position.y,baseZ:p.position.z,phase:Math.random()*6.28,speed:.45+Math.random()*.55});
+    }
     // Star field and floating fireflies.
     const starGeo=new THREE.BufferGeometry(),starPos=[];for(let i=0;i<380;i++)starPos.push((Math.random()-.5)*85,Math.random()*30+2,-45+Math.random()*35);
     starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));
@@ -273,6 +309,13 @@ function render(){
       heart.visible=t>=17;heart.position.y=4.1+Math.sin(t*2.4)*.25;heart.scale.setScalar(hug?1.25:1);
       stars.rotation.y=t*.003;
       fireflies.forEach(({mesh,phase})=>{mesh.position.y+=Math.sin(t*1.7+phase)*.0018;mesh.position.x+=Math.cos(t+phase)*.001});
+      cloudGroups.forEach(({mesh,baseX,phase})=>{mesh.position.x=baseX+Math.sin(t*.09+phase)*1.25;mesh.position.y+=Math.sin(t*.5+phase)*.0008});
+      driftingPetals.forEach(({mesh,baseX,baseY,baseZ,phase,speed})=>{
+        mesh.position.x=baseX+Math.sin(t*speed+phase)*1.2;
+        mesh.position.y=baseY+Math.sin(t*1.15+phase)*.65;
+        mesh.position.z=baseZ+Math.cos(t*.35+phase)*.8;
+        mesh.rotation.z=t*.45+phase;
+      });
       sun.position.x=9-Math.min(1,t/25)*3;
       const targetX=hug?0:Math.sin(t*.22)*.6;
       camera.position.x+=(targetX-camera.position.x)*.012;

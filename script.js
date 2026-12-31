@@ -150,56 +150,51 @@ function render(){
   c.append(fireworks);
  }
  if(page===13){
-  const room=document.createElement('div');room.className='midnight-room cinematic-room';
-  room.innerHTML=`
-   <div class="room-wall-glow"></div><div class="room-shelf"><span>♡</span><i>✦</i><b>R + L</b></div>
-   <div class="room-window"><span class="window-moon">☾</span><i class="window-star s1">✦</i><i class="window-star s2">✧</i><i class="window-star s3">✦</i><div class="city-lights"></div></div>
-   <div class="room-lamp"></div><div class="room-clock">11:59 <small>PM</small></div>
-   <div class="room-plant plant-left">🌿</div><div class="room-plant plant-right">🌱</div>
-   <div class="room-desk"><div class="laptop">
-    <div class="laptop-screen"><div class="screen-top">R + L · OUR LITTLE UNIVERSE 💗</div>
-     <div class="game-world">
-      <div class="game-sky"></div><div class="game-moon">✦</div><div class="game-platform"></div>
-      <div class="game-cloud cloud-one"></div><div class="game-cloud cloud-two"></div>
-      <div class="game-avatar avatar-one"><div class="avatar-head"><img class="avatar-photo" alt="Lakshita"></div><i class="avatar-arm arm-left"></i><i class="avatar-arm arm-right"></i><b class="avatar-torso"></b><i class="avatar-leg leg-left"></i><i class="avatar-leg leg-right"></i></div>
-      <div class="game-avatar avatar-two"><div class="avatar-head"><img class="avatar-photo second-photo" alt="Rishabh and Lakshita"></div><i class="avatar-arm arm-left"></i><i class="avatar-arm arm-right"></i><b class="avatar-torso"></b><i class="avatar-leg leg-left"></i><i class="avatar-leg leg-right"></i></div>
-      <div class="game-photo-wall"><img class="world-photo" alt="Our favourite memory"></div>
-      <div class="game-scene-title">OUR LITTLE WORLD 💗</div><div class="game-scene-caption">every adventure is better with you</div>
-      <div class="game-stars">✦　✧　✦　✧</div><div class="game-heart">💗</div>
-     </div><div class="screen-caption">my favourite person ♡</div>
-    </div><div class="laptop-base"></div>
-   </div><div class="room-mug">♡</div></div>
-   <div class="room-message">Waiting for 12 AM to send this to my favourite person 💗</div><p class="room-sub">a little midnight surprise for Lakshita</p>
+  c.classList.add('full-adventure-page');
+  const world=document.createElement('div');world.className='adventure-world';
+  world.innerHTML=`
+   <div class="adventure-sky"><div class="adventure-sun"></div><i class="world-star star-a">✦</i><i class="world-star star-b">✧</i><i class="world-star star-c">✦</i><div class="world-cloud cloud-a"></div><div class="world-cloud cloud-b"></div></div>
+   <div class="adventure-mountains"></div><div class="adventure-hills"></div>
+   <div class="adventure-tree tree-a">🌳</div><div class="adventure-tree tree-b">🌸</div><div class="adventure-tree tree-c">🌲</div>
+   <div class="adventure-path"></div><div class="adventure-ground"></div>
+   <div class="adventure-scenery scenery-a">🏡</div><div class="adventure-scenery scenery-b">🌷</div><div class="adventure-scenery scenery-c">🪷</div>
+   <div class="game-world" data-scene="0">
+    <div class="game-cloud cloud-one"></div><div class="game-cloud cloud-two"></div>
+    <div class="game-avatar avatar-one"><div class="avatar-head"><img class="avatar-photo" alt="Lakshita"></div><i class="avatar-arm arm-left"></i><i class="avatar-arm arm-right"></i><b class="avatar-torso"></b><i class="avatar-leg leg-left"></i><i class="avatar-leg leg-right"></i></div>
+    <div class="game-avatar avatar-two"><div class="avatar-head"><img class="avatar-photo second-photo" alt="Rishabh"></div><i class="avatar-arm arm-left"></i><i class="avatar-arm arm-right"></i><b class="avatar-torso"></b><i class="avatar-leg leg-left"></i><i class="avatar-leg leg-right"></i></div>
+    <div class="game-heart">💗</div><div class="adventure-sparkles">✦　✧　✦　✧　✦</div>
+   </div>
+   <div class="adventure-heading"><small>R + L · OUR LITTLE UNIVERSE</small><h2 class="game-scene-title">OUR LITTLE WORLD 💗</h2><p class="game-scene-caption">two little avatars, one favourite story</p></div>
+   <div class="adventure-memory"><img class="world-photo" alt="Our favourite memory"></div>
+   <div class="adventure-bottom"><span class="adventure-clock">11:59 PM</span><span>made with love by Rishuuu 💗</span></div>
    <div class="midnight-ending"><span>3</span><span>2</span><span>1</span><strong>HAPPY NEW YEAR 2027</strong><em>Rishabh loves Lakshita 💗</em></div>`;
-  c.append(room);
-  const game=room.querySelector('.game-world'),photos=[...room.querySelectorAll('.avatar-photo')],worldPhoto=room.querySelector('.world-photo');
-  let shot=0;const scenes=[
-   ['OUR LITTLE WORLD 💗','two little avatars, one favourite story','🌙'],
-   ['A PLACE FOR TWO','walking into our own little universe','✨'],
-   ['MY FAVOURITE PLAYER','look who I found in every world','💗'],
-   ['SIDE BY SIDE','my favourite teammate, always','🌸'],
-   ['OUR LITTLE ADVENTURE','dancing through another memory with you','⭐'],
-   ['A MEMORY I KEEP','come here, my favourite hug is yours','💞'],
-   ['ONE MORE WISH','may 2027 be beautiful to you','🎆'],
-   ['HAPPY NEW YEAR 2027','Rishabh loves Lakshita','💗']
+  c.append(world);
+  const game=world.querySelector('.game-world'),photos=[...world.querySelectorAll('.avatar-photo')],worldPhoto=world.querySelector('.world-photo');
+  const scenes=[
+   ['OUR LITTLE WORLD 💗','two little avatars, one favourite story'],
+   ['LET’S MEET, BABYYY','walking closer in our own little world'],
+   ['RACE YOUUU!','running side by side, laughing all the way'],
+   ['OUR LITTLE ADVENTURE','chasing stars and exploring together'],
+   ['JUST US TWO','dancing like nobody is watching'],
+   ['MY FAVOURITE HUG','every adventure leads me back to you'],
+   ['ONE MORE WISH','may 2027 bring you endless happiness'],
+   ['HAPPY NEW YEAR 2027','Rishabh loves Lakshita']
   ];
   function setShot(n){
-   shot=n;const scene=scenes[n];game.dataset.scene=String(n);
-   game.querySelector('.game-scene-title').textContent=scene[0];
-   game.querySelector('.game-scene-caption').textContent=scene[1];
-   game.querySelector('.game-moon').textContent=scene[2];
+   game.dataset.scene=String(n);
+   world.querySelector('.game-scene-title').textContent=scenes[n][0];
+   world.querySelector('.game-scene-caption').textContent=scenes[n][1];
    const a=photoFiles[(n*5)%photoFiles.length],b=photoFiles[(n*5+7)%photoFiles.length];
    photos[0].src=a;photos[1].src=b;worldPhoto.src=photoFiles[(n*5+2)%photoFiles.length];
    game.classList.remove('scene-change');void game.offsetWidth;game.classList.add('scene-change');
   }
   setShot(0);
-  const clock=room.querySelector('.room-clock');
   let elapsed=0;const tick=setInterval(()=>{
    if(page!==13){clearInterval(tick);return}
-   elapsed+=1;
-   if(elapsed%3===0&&shot<7)setShot(shot+1);
-   if(elapsed>=21){clock.innerHTML='12:00 <small>AM</small>';room.classList.add('new-year-moment')}
-   if(elapsed>=26){clearInterval(tick);room.classList.add('ending-complete')}
+   elapsed++;
+   if(elapsed%3===0&&elapsed<24)setShot(Math.min(7,Math.floor(elapsed/3)));
+   if(elapsed>=21){world.querySelector('.adventure-clock').textContent='12:00 AM';world.classList.add('new-year-moment')}
+   if(elapsed>=26){clearInterval(tick);world.classList.add('ending-complete')}
   },1000);
   if(roomSlideTimer)clearInterval(roomSlideTimer);
  }

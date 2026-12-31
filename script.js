@@ -290,7 +290,6 @@ function render(){
    }
   })();
  }
- }
  let photos=document.createElement('div');photos.className='memory-photos';
  (page>=12?[]:photoFiles.slice(page*4,page===11?50:page*4+4)).forEach((file)=>{let img=document.createElement('img');img.src=file;img.alt='A lovely memory';img.loading='lazy';photos.append(img)});c.append(photos);
  let copy=document.createElement('div');copy.className='copy';

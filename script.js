@@ -150,12 +150,57 @@ function render(){
   c.append(fireworks);
  }
  if(page===13){
-  const room=document.createElement('div');room.className='midnight-room';
-  room.innerHTML='<div class="room-window"><span class="window-moon">☾</span><i class="window-star s1">✦</i><i class="window-star s2">✧</i><i class="window-star s3">✦</i><div class="city-lights"></div></div><div class="room-lamp"></div><div class="room-desk"><div class="laptop"><div class="laptop-screen"><div class="screen-top">R + L · OUR LITTLE UNIVERSE 💗</div><img class="laptop-memory" alt="Lakshita memory"><div class="screen-caption">my favourite person ♡</div></div><div class="laptop-base"></div></div><div class="room-mug">♡</div><div class="room-clock">11:59 <small>PM</small></div></div><p class="room-message">waiting for 12 AM to send this to my favourite person 💗</p><p class="room-sub">a little midnight surprise for Lakshita</p>';
+  const room=document.createElement('div');room.className='midnight-room cinematic-room';
+  room.innerHTML=`
+   <div class="room-wall-glow"></div><div class="room-shelf"><span>♡</span><i>✦</i><b>R + L</b></div>
+   <div class="room-window"><span class="window-moon">☾</span><i class="window-star s1">✦</i><i class="window-star s2">✧</i><i class="window-star s3">✦</i><div class="city-lights"></div></div>
+   <div class="room-lamp"></div><div class="room-clock">11:59 <small>PM</small></div>
+   <div class="room-plant plant-left">🌿</div><div class="room-plant plant-right">🌱</div>
+   <div class="room-desk"><div class="laptop">
+    <div class="laptop-screen"><div class="screen-top">R + L · OUR LITTLE UNIVERSE 💗</div>
+     <div class="game-world">
+      <div class="game-sky"></div><div class="game-moon">✦</div><div class="game-platform"></div>
+      <div class="game-avatar avatar-one"><img class="avatar-photo" alt="Lakshita"></div>
+      <div class="game-avatar avatar-two"><img class="avatar-photo second-photo" alt="Lakshita"></div>
+      <div class="game-photo-wall"><img class="world-photo" alt="Our favourite memory"></div>
+      <div class="game-scene-title">OUR LITTLE WORLD 💗</div><div class="game-scene-caption">every adventure is better with you</div>
+      <div class="game-stars">✦　✧　✦　✧</div>
+     </div><div class="screen-caption">my favourite person ♡</div>
+    </div><div class="laptop-base"></div>
+   </div><div class="room-mug">♡</div></div>
+   <div class="room-message">Waiting for 12 AM to send this to my favourite person 💗</div><p class="room-sub">a little midnight surprise for Lakshita</p>
+   <div class="midnight-ending"><span>3</span><span>2</span><span>1</span><strong>HAPPY NEW YEAR 2027</strong><em>Rishabh loves Lakshita 💗</em></div>`;
   c.append(room);
-  const screenImg=room.querySelector('.laptop-memory');let slide=0;screenImg.src=photoFiles[0];
+  const game=room.querySelector('.game-world'),photos=[...room.querySelectorAll('.avatar-photo')],worldPhoto=room.querySelector('.world-photo');
+  let shot=0;const scenes=[
+   ['OUR LITTLE WORLD 💗','every adventure is better with you','🌙'],
+   ['A PLACE FOR TWO','you make every world brighter','✨'],
+   ['MY FAVOURITE PLAYER','the prettiest part of every story','💗'],
+   ['SIDE BY SIDE','my favourite teammate, always','🌸'],
+   ['OUR LITTLE ADVENTURE','collecting moments with you','⭐'],
+   ['A MEMORY I KEEP','your smile is my favourite view','💞'],
+   ['ONE MORE WISH','may 2027 be beautiful to you','🎆'],
+   ['HAPPY NEW YEAR 2027','Rishabh loves Lakshita','💗']
+  ];
+  function setShot(n){
+   shot=n;const scene=scenes[n];game.dataset.scene=String(n);
+   game.querySelector('.game-scene-title').textContent=scene[0];
+   game.querySelector('.game-scene-caption').textContent=scene[1];
+   game.querySelector('.game-moon').textContent=scene[2];
+   const a=photoFiles[(n*5)%photoFiles.length],b=photoFiles[(n*5+7)%photoFiles.length];
+   photos[0].src=a;photos[1].src=b;worldPhoto.src=photoFiles[(n*5+2)%photoFiles.length];
+   game.classList.remove('scene-change');void game.offsetWidth;game.classList.add('scene-change');
+  }
+  setShot(0);
+  const clock=room.querySelector('.room-clock');
+  let elapsed=0;const tick=setInterval(()=>{
+   if(page!==13){clearInterval(tick);return}
+   elapsed+=1;
+   if(elapsed%3===0&&shot<7)setShot(shot+1);
+   if(elapsed>=21){clock.innerHTML='12:00 <small>AM</small>';room.classList.add('new-year-moment')}
+   if(elapsed>=26){clearInterval(tick);room.classList.add('ending-complete')}
+  },1000);
   if(roomSlideTimer)clearInterval(roomSlideTimer);
-  roomSlideTimer=setInterval(()=>{if(page!==13){clearInterval(roomSlideTimer);return}slide=(slide+1)%photoFiles.length;screenImg.src=photoFiles[slide]},2100);
  }
  let photos=document.createElement('div');photos.className='memory-photos';
  (page>=12?[]:photoFiles.slice(page*4,page===11?50:page*4+4)).forEach((file)=>{let img=document.createElement('img');img.src=file;img.alt='A lovely memory';img.loading='lazy';photos.append(img)});c.append(photos);

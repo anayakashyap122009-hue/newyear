@@ -565,3 +565,121 @@ footer{color:#e8bfd8;text-shadow:0 0 14px #ff9fce55}
 @media(prefers-reduced-motion:reduce){
  body:before,#stage .card:before,#openLetter:after{animation:none!important}
 }
+
+/* MAROON × ROSE PINK × DREAM PURPLE — unified palette across every chapter */
+:root{
+ --velvet:#210d25;--wine:#45152f;--berry:#76284f;
+ --rose:#f18ab9;--blush:#ffd2e8;--orchid:#c9a5ff;--lilac:#eadcff;
+}
+body{
+ color:#fff0f7;
+ background:
+  radial-gradient(ellipse at 12% 8%,#d94d8b38 0%,transparent 34%),
+  radial-gradient(ellipse at 88% 24%,#9564df30 0%,transparent 36%),
+  radial-gradient(ellipse at 50% 100%,#76234d45 0%,transparent 46%),
+  linear-gradient(145deg,#160a20 0%,#35112c 42%,#241238 75%,#100b20 100%);
+ background-attachment:fixed;
+}
+body:before{
+ content:"";position:fixed;inset:-35%;z-index:0;pointer-events:none;
+ background:conic-gradient(from 35deg at 50% 50%,transparent 0 15%,#f18ab914 23%,transparent 32% 55%,#b99aff18 64%,transparent 76%);
+ filter:blur(55px);animation:velvetAurora 38s linear infinite;
+}
+.glow.g1{background:#e94f99;opacity:.28}
+.glow.g2{background:#9863ef;opacity:.3}
+header{color:#ffd2e8;text-shadow:0 0 18px #ef79b5}
+header span{color:#c9a5ff}
+.progress{color:#f2c1dc;border-color:#e9a0cb35;background:linear-gradient(90deg,#45152f88,#39204e88);box-shadow:0 8px 30px #09051155;backdrop-filter:blur(14px)}
+.progress>div{background:#ffffff25}
+.progress i{background:linear-gradient(90deg,#b44a83,#f18ab9,#c9a5ff);box-shadow:0 0 15px #ef85c5}
+#stage .card:not(.full-adventure-page){
+ border:1px solid #f5a8d477;
+ background:
+  radial-gradient(ellipse at 18% 0%,#f28ab92b,transparent 45%),
+  radial-gradient(ellipse at 100% 100%,#9c70df24,transparent 48%),
+  linear-gradient(145deg,#4a183bdc 0%,#321638e8 52%,#21142feF 100%);
+ color:#fff0f7;
+ box-shadow:0 28px 100px #08051099,0 0 0 1px #f8c3e018,0 0 55px #b64d8d25,inset 0 1px #fff4;
+ backdrop-filter:blur(22px) saturate(1.15);
+}
+#stage .card:not(.full-adventure-page):before{
+ color:#ffd0e8;text-shadow:0 0 18px #f18ab9;z-index:2;
+}
+#stage .card:not(.full-adventure-page):after{
+ color:#f18ab9;font-size:76px;opacity:.15;text-shadow:0 0 35px #c38cff;
+}
+#stage .card:not(.full-adventure-page) .heading,
+#stage .card.p6 .heading,#stage .card.p9 .heading,
+#stage .card.p8 .heading,#stage .card.p11 .heading,
+#stage .card.p1 .heading{
+ color:#ffd5ea;text-shadow:0 0 15px #f18ab9a8,0 0 35px #b778ef66;
+}
+#stage .card:not(.full-adventure-page) .copy,
+#stage .card.p6 .copy,#stage .card.p9 .copy,#stage .card.p13 .copy{
+ color:#ffedf6;text-shadow:0 1px 12px #16091f88;
+}
+#stage .card:not(.full-adventure-page) .sign{color:#f5acd0;text-shadow:0 0 18px #e879b7}
+#stage .card.p2,#stage .card.p3,#stage .card.p4,#stage .card.p5,
+#stage .card.p6,#stage .card.p7,#stage .card.p8,#stage .card.p9,
+#stage .card.p10,#stage .card.p11,#stage .card.p12,#stage .card.p13{
+ border-color:#e99bcf88;
+ background:
+  radial-gradient(ellipse at 50% 0%,#f7a9d51c,transparent 52%),
+  linear-gradient(145deg,#511b40ed,#35173feF 58%,#251537f2);
+ box-shadow:0 25px 90px #08051099,0 0 0 5px #e99bcf12,0 0 52px #c16bb42b,inset 0 1px #fff4;
+}
+#stage .card.p3{border-left:3px solid #e88cbd}
+#stage .card.p6,#stage .card.p9,#stage .card.p13{border-color:#b99aff99}
+#stage .card.p7,#stage .card.p10,#stage .card.p11{border-color:#f0a2c988}
+#stage .card.p12{border-color:#ffd0e9;background:radial-gradient(ellipse at 50% 0%,#f18ab936,transparent 60%),linear-gradient(145deg,#571b43,#2b1741);box-shadow:0 25px 100px #080510aa,0 0 75px #e76ca966,inset 0 1px #fff6}
+#stage .memory-photos img{
+ border:2px solid #ffe4f2;outline:1px solid #c58be8;
+ box-shadow:0 15px 36px #100817aa,0 0 22px #f18ab933;
+}
+nav{border:1px solid #e99bcf55;background:linear-gradient(100deg,#431630dd,#352044dd);box-shadow:0 12px 35px #08051066;backdrop-filter:blur(16px)}
+nav button{color:#ffe8f3;border-color:#e99bcf88;background:linear-gradient(145deg,#68264e,#40234f);box-shadow:inset 0 1px #fff3,0 5px 18px #08051055}
+nav #forward{color:#fff;background:linear-gradient(110deg,#d45b98,#a75ac0 58%,#7756bb);border-color:#ffd6eb;box-shadow:0 5px 25px #d94b9666,inset 0 1px #fff6}
+#dots .dot{background:#d58bb688}
+#dots .dot.active{background:#ffd0e8;box-shadow:0 0 14px #f18ab9,0 0 28px #a66be966}
+footer{color:#e9c0dc;text-shadow:0 0 14px #d65b9b77}
+#petals .petal{filter:drop-shadow(0 0 8px #f18ab988)}
+#stars .star{color:#fff0fa;filter:drop-shadow(0 0 6px #d9b5ff)}
+#cover{
+ background:
+  radial-gradient(ellipse at 50% 42%,#9b3d70 0%,#64264f 28%,#3a1b49 58%,#160d25 100%);
+}
+#cover:before{border-color:#ffd0e844;box-shadow:0 0 65px #f18ab922,inset 0 0 55px #d69aff12}
+#cover:after{border-color:#c9a5ff55;box-shadow:0 0 70px #a879ff22}
+.cover-orbit{background:#ffe1ef;box-shadow:0 0 22px 6px #ef80ba}
+.cover-heart{color:#ffd8eb;text-shadow:0 0 25px #f18ab9}
+#cover h1{color:#fff0f8;text-shadow:0 0 18px #f18ab9,0 0 48px #b24e8c}
+#cover h1 span{color:#e6d3ff}
+.cover-small,.cover-note{color:#ffe0ef;text-shadow:0 1px 10px #240d2b}
+.cover-bottom{color:#e8c4df}
+#openLetter{background:linear-gradient(110deg,#d95395,#a64e9e 55%,#7657b9);border-color:#ffd8eb;box-shadow:0 0 32px #e86eae77,0 8px 25px #12091f88}
+.reply p{color:#f2c5dc}
+.reply textarea{background:#29152f;color:#fff0f7;border-color:#d88cbd}
+.reply textarea::placeholder{color:#c89bbd}
+.year-reveal-trigger,.flower-reveal-trigger{background:linear-gradient(110deg,#d95395,#a64e9e 55%,#7657b9);border-color:#ffd8eb;box-shadow:0 0 30px #e86eae77}
+#yearMosaic,#flowerPortrait{background:radial-gradient(ellipse at 50% 36%,#78345e 0%,#3a1b49 52%,#130c22 100%)}
+.year-eyebrow,.flower-eyebrow{color:#ffd7e9}
+#yearMosaic h2,#flowerPortrait h2{color:#fff0f8;text-shadow:0 0 24px #f18ab9}
+#yearMosaic h2 span{color:#e2cfff}
+.year-caption,.flower-caption{color:#f3d3e5}
+.year-close,.flower-close{border-color:#f4b5d9;background:#3b1d49dd;color:#fff}
+.flower-canvas{border-color:#f4b5d9;box-shadow:0 0 38px #e879b777;background:#2a1537}
+.three-adventure{background:#261335!important}
+.three-finale{
+ background:radial-gradient(circle at 50% 42%,#a64d83d9 0%,#57305fe8 38%,#171027f5 80%),linear-gradient(145deg,#4b1b42,#171027);
+}
+.three-finale small,.three-finale em{color:#ffd4e9}
+.three-finale strong{ text-shadow:0 0 18px #f18ab9,0 0 45px #9d6be8,0 8px 28px #080817 }
+@keyframes velvetAurora{to{transform:rotate(360deg) scale(1.08)}}
+@media(max-width:600px){
+ #stage .card:not(.full-adventure-page){padding:27px 21px;border-radius:27px}
+ #stage .card:not(.full-adventure-page) .copy{font-size:13.5px;line-height:1.95}
+ nav{padding:7px 8px;gap:5px}
+ nav button{padding:10px 11px}
+}
+@media(prefers-reduced-motion:reduce){body:before{animation:none!important}}
+

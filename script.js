@@ -135,7 +135,7 @@ function showFlowerPortrait(){
  photo.src=photoFiles[0];
  overlay.classList.remove('show');void overlay.offsetWidth;overlay.classList.add('show');
 }
-function stretchEveryWord(text){return text.replace(/\b([A-Za-z]+)([.,!?;:]*)/g,(_,word,punct)=>{const lower=word.toLowerCase();if(word.length===1)return word.toUpperCase()==="I"?"Iii":word;return word+word[word.length-1]+punct;});}
+function stretchEveryWord(text){return text.replace(/\b([A-Za-z]+)([.,!?;:]*)/g,(_,word,punct)=>{const lower=word.toLowerCase();if(word.length===1)return word.toUpperCase()==="I"?"I":word;return word+word[word.length-1]+punct;});}
 function render(){
  document.querySelector('#petals').className='theme-'+(page+1);
  let [k,h,body]=pages[page];

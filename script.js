@@ -160,11 +160,12 @@ function render(){
     <div class="laptop-screen"><div class="screen-top">R + L · OUR LITTLE UNIVERSE 💗</div>
      <div class="game-world">
       <div class="game-sky"></div><div class="game-moon">✦</div><div class="game-platform"></div>
-      <div class="game-avatar avatar-one"><img class="avatar-photo" alt="Lakshita"></div>
-      <div class="game-avatar avatar-two"><img class="avatar-photo second-photo" alt="Lakshita"></div>
+      <div class="game-cloud cloud-one"></div><div class="game-cloud cloud-two"></div>
+      <div class="game-avatar avatar-one"><div class="avatar-head"><img class="avatar-photo" alt="Lakshita"></div><i class="avatar-arm arm-left"></i><i class="avatar-arm arm-right"></i><b class="avatar-torso"></b><i class="avatar-leg leg-left"></i><i class="avatar-leg leg-right"></i></div>
+      <div class="game-avatar avatar-two"><div class="avatar-head"><img class="avatar-photo second-photo" alt="Rishabh and Lakshita"></div><i class="avatar-arm arm-left"></i><i class="avatar-arm arm-right"></i><b class="avatar-torso"></b><i class="avatar-leg leg-left"></i><i class="avatar-leg leg-right"></i></div>
       <div class="game-photo-wall"><img class="world-photo" alt="Our favourite memory"></div>
       <div class="game-scene-title">OUR LITTLE WORLD 💗</div><div class="game-scene-caption">every adventure is better with you</div>
-      <div class="game-stars">✦　✧　✦　✧</div>
+      <div class="game-stars">✦　✧　✦　✧</div><div class="game-heart">💗</div>
      </div><div class="screen-caption">my favourite person ♡</div>
     </div><div class="laptop-base"></div>
    </div><div class="room-mug">♡</div></div>
@@ -173,12 +174,12 @@ function render(){
   c.append(room);
   const game=room.querySelector('.game-world'),photos=[...room.querySelectorAll('.avatar-photo')],worldPhoto=room.querySelector('.world-photo');
   let shot=0;const scenes=[
-   ['OUR LITTLE WORLD 💗','every adventure is better with you','🌙'],
-   ['A PLACE FOR TWO','you make every world brighter','✨'],
-   ['MY FAVOURITE PLAYER','the prettiest part of every story','💗'],
+   ['OUR LITTLE WORLD 💗','two little avatars, one favourite story','🌙'],
+   ['A PLACE FOR TWO','walking into our own little universe','✨'],
+   ['MY FAVOURITE PLAYER','look who I found in every world','💗'],
    ['SIDE BY SIDE','my favourite teammate, always','🌸'],
-   ['OUR LITTLE ADVENTURE','collecting moments with you','⭐'],
-   ['A MEMORY I KEEP','your smile is my favourite view','💞'],
+   ['OUR LITTLE ADVENTURE','dancing through another memory with you','⭐'],
+   ['A MEMORY I KEEP','come here, my favourite hug is yours','💞'],
    ['ONE MORE WISH','may 2027 be beautiful to you','🎆'],
    ['HAPPY NEW YEAR 2027','Rishabh loves Lakshita','💗']
   ];

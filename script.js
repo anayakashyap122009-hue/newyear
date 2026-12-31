@@ -160,16 +160,16 @@ function render(){
    <div class="adventure-scenery scenery-a">🏡</div><div class="adventure-scenery scenery-b">🌷</div><div class="adventure-scenery scenery-c">🪷</div>
    <div class="game-world" data-scene="0">
     <div class="game-cloud cloud-one"></div><div class="game-cloud cloud-two"></div>
-    <div class="game-avatar avatar-one"><div class="avatar-head"><img class="avatar-photo" alt="Lakshita"></div><i class="avatar-arm arm-left"></i><i class="avatar-arm arm-right"></i><b class="avatar-torso"></b><i class="avatar-leg leg-left"></i><i class="avatar-leg leg-right"></i></div>
-    <div class="game-avatar avatar-two"><div class="avatar-head"><img class="avatar-photo second-photo" alt="Rishabh"></div><i class="avatar-arm arm-left"></i><i class="avatar-arm arm-right"></i><b class="avatar-torso"></b><i class="avatar-leg leg-left"></i><i class="avatar-leg leg-right"></i></div>
+    <div class="game-avatar avatar-one"><div class="avatar-head"><span class="avatar-hair"></span><span class="avatar-face"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="smile"></i></span></div><i class="avatar-arm arm-left"></i><i class="avatar-arm arm-right"></i><b class="avatar-torso"><span class="avatar-name">LAKSHITA</span></b><i class="avatar-leg leg-left"></i><i class="avatar-leg leg-right"></i><span class="avatar-shadow"></span></div>
+    <div class="game-avatar avatar-two"><div class="avatar-head"><span class="avatar-hair"></span><span class="avatar-face"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="smile"></i></span></div><i class="avatar-arm arm-left"></i><i class="avatar-arm arm-right"></i><b class="avatar-torso"><span class="avatar-name">RISHABH</span></b><i class="avatar-leg leg-left"></i><i class="avatar-leg leg-right"></i><span class="avatar-shadow"></span></div>
     <div class="game-heart">💗</div><div class="adventure-sparkles">✦　✧　✦　✧　✦</div>
    </div>
    <div class="adventure-heading"><small>R + L · OUR LITTLE UNIVERSE</small><h2 class="game-scene-title">OUR LITTLE WORLD 💗</h2><p class="game-scene-caption">two little avatars, one favourite story</p></div>
-   <div class="adventure-memory"><img class="world-photo" alt="Our favourite memory"></div>
+   <div class="adventure-memory"><span>R ♡ L</span><small>OUR STORY</small></div>
    <div class="adventure-bottom"><span class="adventure-clock">11:59 PM</span><span>made with love by Rishuuu 💗</span></div>
    <div class="midnight-ending"><span>3</span><span>2</span><span>1</span><strong>HAPPY NEW YEAR 2027</strong><em>Rishabh loves Lakshita 💗</em></div>`;
   c.append(world);
-  const game=world.querySelector('.game-world'),photos=[...world.querySelectorAll('.avatar-photo')],worldPhoto=world.querySelector('.world-photo');
+  const game=world.querySelector('.game-world');
   const scenes=[
    ['OUR LITTLE WORLD 💗','two little avatars, one favourite story'],
    ['LET’S MEET, BABYYY','walking closer in our own little world'],
@@ -184,8 +184,6 @@ function render(){
    game.dataset.scene=String(n);
    world.querySelector('.game-scene-title').textContent=scenes[n][0];
    world.querySelector('.game-scene-caption').textContent=scenes[n][1];
-   const a=photoFiles[(n*5)%photoFiles.length],b=photoFiles[(n*5+7)%photoFiles.length];
-   photos[0].src=a;photos[1].src=b;worldPhoto.src=photoFiles[(n*5+2)%photoFiles.length];
    game.classList.remove('scene-change');void game.offsetWidth;game.classList.add('scene-change');
   }
   setShot(0);

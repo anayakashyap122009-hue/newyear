@@ -380,3 +380,33 @@ body:has(.full-adventure-page) nav button{background:#17152d99;backdrop-filter:b
 @keyframes worldRunA{0%,100%{transform:translate(0,0) rotateY(-16deg) rotateZ(-5deg)}50%{transform:translate(95%,-22px) rotateY(16deg) rotateZ(5deg)}}
 @keyframes worldRunB{0%,100%{transform:translate(0,0) rotateY(16deg) rotateZ(5deg)}50%{transform:translate(-95%,-22px) rotateY(-16deg) rotateZ(-5deg)}}
 @media(max-width:600px){.adventure-world .game-avatar{width:clamp(66px,20vw,105px);height:clamp(145px,31vh,235px)}.adventure-world .avatar-one{left:18%}.adventure-world .avatar-two{right:18%}.adventure-world .avatar-name{font-size:6px}.adventure-memory{top:37%;right:3%}}
+
+
+/* Immersive Three.js finale — full viewport, no scrolling */
+body:has(.full-adventure-page){overflow:hidden!important}
+body:has(.full-adventure-page) main{height:100svh!important;min-height:100svh!important;overflow:hidden!important}
+body:has(.full-adventure-page) #stage{height:100svh!important;min-height:0!important;overflow:hidden!important}
+body:has(.full-adventure-page) nav{bottom:max(8px,env(safe-area-inset-bottom))!important}
+.three-adventure{position:fixed!important;inset:0!important;width:100vw!important;height:100svh!important;overflow:hidden!important;background:#282449!important}
+.three-stage{position:absolute;inset:0;overflow:hidden}
+.three-stage canvas{display:block;width:100%;height:100%;touch-action:pan-x pan-y}
+.three-loading,.three-fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;font-size:clamp(16px,3vw,24px);background:radial-gradient(circle,#6f5688,#24203e);padding:24px}
+.three-fallback p{max-width:440px;font-size:14px;line-height:1.6}
+.three-adventure .adventure-heading{top:max(5%,env(safe-area-inset-top));pointer-events:none}
+.three-adventure .adventure-heading small{letter-spacing:clamp(2px,.6vw,5px);text-shadow:0 2px 12px #20172e}
+.three-adventure .game-scene-title{font-family:'Playfair Display',serif;font-weight:900;letter-spacing:.02em;text-shadow:0 4px 20px #21152f,0 0 30px #ffb8dc88}
+.three-adventure .game-scene-caption{font-weight:600;text-shadow:0 2px 12px #20172e}
+.three-adventure .adventure-bottom{bottom:max(72px,calc(env(safe-area-inset-bottom) + 58px));text-shadow:0 2px 12px #1b1835}
+.three-finale{position:absolute;z-index:18;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,22px);padding:24px;text-align:center;background:radial-gradient(circle at 50% 48%,#533b72d9,#17152beF 72%);opacity:0;visibility:hidden;transform:scale(1.08);transition:opacity 2s ease,transform 2.4s ease,visibility 2s}
+.three-finale small{font-size:clamp(10px,2vw,15px);letter-spacing:5px;color:#f9cfe4}
+.three-finale strong{font:900 clamp(30px,8vw,76px)/1.05 'Playfair Display',serif;color:#fff;text-shadow:0 0 30px #ff9fd6,0 8px 28px #080817;max-width:900px}
+.three-finale em{font-style:normal;font-size:clamp(18px,4vw,34px);color:#ffd9eb;text-shadow:0 0 20px #ff7ebc}
+.three-finale span{font-size:clamp(10px,2vw,14px);letter-spacing:4px;color:#fff8e7;margin-top:12px}
+.three-adventure.finale-on .three-finale{opacity:1;visibility:visible;transform:scale(1)}
+@media(max-width:600px){
+ .three-adventure .adventure-heading{top:7%}
+ .three-adventure .adventure-heading .game-scene-title{font-size:clamp(23px,7vw,37px)}
+ .three-adventure .adventure-bottom{font-size:9px;bottom:76px}
+ .three-finale strong{font-size:clamp(29px,9vw,48px)}
+}
+@media(prefers-reduced-motion:reduce){.three-finale{transition:none}}
